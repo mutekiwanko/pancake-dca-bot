@@ -13,7 +13,10 @@
     "diagnose": "node --env-file-if-exists=.env bot/diagnose.mjs",
     "new-wallet": "node bot/new-wallet.mjs",
     "dca:mainnet": "node --env-file=.env --env-file=.env.mainnet bot/dca.mjs",
-    "diagnose:mainnet": "node --env-file-if-exists=.env --env-file=.env.mainnet bot/diagnose.mjs"
+    "diagnose:mainnet": "node --env-file-if-exists=.env --env-file=.env.mainnet bot/diagnose.mjs",
+    "alert": "node --env-file-if-exists=.env.alert alert/ema-alert.mjs",
+    "alert:once": "node --env-file-if-exists=.env.alert alert/ema-alert.mjs --once",
+    "alert:test": "node --env-file-if-exists=.env.alert alert/ema-alert.mjs --test-notify"
   },
   "dependencies": {
     "viem": "2.x"

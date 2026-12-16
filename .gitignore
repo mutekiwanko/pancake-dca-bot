@@ -3,6 +3,7 @@
 .env.*
 !.env.example
 !.env.mainnet.example
+!.env.alert.example
 *.key
 *.pem
 *keystore*
@@ -26,3 +27,6 @@ desktop.ini
 private/
 drafts-private/
 screenshots-raw/
+
+# アラートの内部状態
+alert/.state.json

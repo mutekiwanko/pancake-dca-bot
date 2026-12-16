@@ -26,6 +26,7 @@ pancake-dca-bot/
 │   ├── new-wallet.mjs # ボット専用ウォレットの作成
 │   ├── diagnose.mjs   # 許可リストがチェーン上で有効かの診断（読み取りのみ）
 │   └── selftest.mjs   # 安全装置のテスト（ネット不要）
+├── alert/             # EMAクロスのアラート（売買はしない）
 ├── logs/trades.csv    # すべての取引の記録（見積もりも含む）
 ├── reports/           # 月次レポート
 ├── docs/              # ブログ記事
@@ -68,6 +69,18 @@ copy .env.mainnet.example .env.mainnet   # 本番用の設定（GitHubには上�
 npm run diagnose:mainnet                 # 本番の残高と見積もりを確認（読み取りのみ）
 npm run dca:mainnet                      # 既定は見積もりのみ。実取引は DRY_RUN=false と CONFIRM_MAINNET=yes の両方が必要
 ```
+
+## おまけ：EMAクロスのアラート（売買はしない）
+
+CAKE / BNB / BTC / NEAR / ARB（USDT建て・15分足）で、EMA20 と EMA50 のクロスを見張って知らせるだけのツールです。価格は Binance の公開データ（APIキー不要）から取得します。**売買はしません。判断は自分で。**
+
+```bash
+copy .env.alert.example .env.alert   # 設定（Discord に送る場合は Webhook URL を入れる）
+npm run alert:test                   # 通知が届くかテスト
+npm run alert                        # 監視スタート（Ctrl + C で停止）
+```
+
+サインの記録は [`logs/alerts.csv`](logs/alerts.csv) に残ります。
 
 ## ブログ
 

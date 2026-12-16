@@ -5,6 +5,7 @@ import { getAddress } from 'viem';
 import { StopError, buildPath, loadConfig } from './dca.mjs';
 import { NETWORKS } from './tokens.mjs';
 import { putPrivateKey } from './new-wallet.mjs';
+import { closedCandles, detectCross, ema } from '../alert/ema.mjs';
 
 const ok = (name, fn) => {
   fn();
@@ -51,5 +52,31 @@ ok('ガス代の予備 BNB は既定 0.0005', () => {
 ok('本番の設定例（BNB→CAKE）が許可リストで通る', () => {
   const c = loadConfig({ ...base, NETWORK: 'bsc', TOKEN_IN: 'BNB', TOKEN_OUT: 'CAKE' });
   assert.equal(buildPath(c).length, 2);
+});
+console.log('アラートの計算テスト');
+ok('EMA: 一定の値ならEMAも同じ値', () => {
+  const e = ema(Array(60).fill(5), 20);
+  assert.equal(e[18], null);
+  assert.ok(Math.abs(e[59] - 5) < 1e-12);
+});
+ok('EMA: 起点は最初の期間の単純平均', () => {
+  const e = ema([1, 2, 3, 4], 3);
+  assert.equal(e[2], 2);
+  assert.equal(e[3], 4 * 0.5 + 2 * 0.5);
+});
+ok('クロス判定: 下から上はゴールデンクロス', () => assert.equal(detectCross([1, 3], [2, 2]), 'GOLDEN'));
+ok('クロス判定: 上から下はデッドクロス', () => assert.equal(detectCross([3, 1], [2, 2]), 'DEAD'));
+ok('クロス判定: 交差しなければ何もしない', () => assert.equal(detectCross([3, 4], [2, 2]), null));
+ok('クロス判定: データ不足なら何もしない', () => assert.equal(detectCross([null, 3], [2, 2]), null));
+ok('確定していない最新の足は使わない', () => {
+  const k = [[0, '', '', '', '10', '', 899], [900, '', '', '', '11', '', 1799]];
+  assert.deepEqual(closedCandles(k, 1000), [{ openTime: 0, close: 10 }]);
+});
+ok('価格が上がり続けたあと下がるとデッドクロスが出る', () => {
+  const closes = [...Array(80).keys()].map((i) => 100 + i).concat([...Array(40).keys()].map((i) => 179 - i * 3));
+  const f = ema(closes, 20), s = ema(closes, 50);
+  let found = null;
+  for (let i = 51; i <= closes.length; i++) found = found || detectCross(f.slice(0, i), s.slice(0, i));
+  assert.equal(found, 'DEAD');
 });
 console.log('すべて合格');
