@@ -11,7 +11,7 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createPublicClient, erc20Abi, formatUnits, getAddress, http } from 'viem';
+import { createPublicClient, erc20Abi, formatUnits, getAddress, http, parseAbi } from 'viem';
 import { bsc } from 'viem/chains';
 import { NETWORKS } from '../bot/tokens.mjs';
 import { telegramNotify } from '../alert/ema-alert.mjs';
@@ -68,11 +68,25 @@ async function walletBalances() {
   try {
     const client = createPublicClient({ chain: bsc, transport: http(RPC) });
     const owner = getAddress(WALLET);
-    const [bnb, cake] = await Promise.all([
+    const CAKE = getAddress(NETWORKS.bsc.tokens.CAKE);
+    const PAIR = getAddress(NETWORKS.bsc.v2Pairs['CAKE-BNB']);
+    const pairAbi = parseAbi(['function getReserves() view returns (uint112, uint112, uint32)', 'function token0() view returns (address)', 'function totalSupply() view returns (uint256)']);
+    const [bnb, cake, lp, reserves, token0, supply] = await Promise.all([
       client.getBalance({ address: owner }),
-      client.readContract({ address: getAddress(NETWORKS.bsc.tokens.CAKE), abi: erc20Abi, functionName: 'balanceOf', args: [owner] }),
+      client.readContract({ address: CAKE, abi: erc20Abi, functionName: 'balanceOf', args: [owner] }),
+      client.readContract({ address: PAIR, abi: erc20Abi, functionName: 'balanceOf', args: [owner] }),
+      client.readContract({ address: PAIR, abi: pairAbi, functionName: 'getReserves' }),
+      client.readContract({ address: PAIR, abi: pairAbi, functionName: 'token0' }),
+      client.readContract({ address: PAIR, abi: pairAbi, functionName: 'totalSupply' }),
     ]);
-    return { bnb: Number(formatUnits(bnb, 18)), cake: Number(formatUnits(cake, 18)) };
+    // LP として預けている分の中身（CAKE と BNB）
+    const cakeIs0 = getAddress(token0) === CAKE;
+    const lpCake = supply ? (lp * (cakeIs0 ? reserves[0] : reserves[1])) / supply : 0n;
+    const lpBnb = supply ? (lp * (cakeIs0 ? reserves[1] : reserves[0])) / supply : 0n;
+    return {
+      bnb: Number(formatUnits(bnb, 18)), cake: Number(formatUnits(cake, 18)),
+      lpCake: Number(formatUnits(lpCake, 18)), lpBnb: Number(formatUnits(lpBnb, 18)),
+    };
   } catch (e) {
     console.log(`（ウォレット残高の取得に失敗: ${e.shortMessage || e.message}）`);
     return null;
@@ -116,11 +130,13 @@ async function daily() {
 
   let valueJpy = null;
   if (bal && cake && bnb) {
-    const vUsd = bal.cake * cake.price + bal.bnb * bnb.price;
+    const lpUsd = bal.lpCake * cake.price + bal.lpBnb * bnb.price;
+    const vUsd = bal.cake * cake.price + bal.bnb * bnb.price + lpUsd;
     valueJpy = fx ? vUsd * fx : null;
     lines.push('', '👛 ボット用ウォレット');
     lines.push(`  CAKE ${bal.cake.toFixed(4)}${fx ? `（約${yen(bal.cake * cake.price * fx)}）` : ''}`);
     lines.push(`  BNB ${bal.bnb.toFixed(5)}${fx ? `（約${yen(bal.bnb * bnb.price * fx)}）` : ''}`);
+    if (lpUsd > 0) lines.push(`  🌊 LP預け入れ中 CAKE ${bal.lpCake.toFixed(4)} + BNB ${bal.lpBnb.toFixed(5)}${fx ? `（約${yen(lpUsd * fx)}）` : ''}`);
     if (valueJpy !== null) lines.push(`  合計 約${yen(valueJpy)}`);
   }
 
@@ -158,7 +174,7 @@ async function daily() {
 
   const csv = join(ROOT, 'logs', 'daily.csv');
   if (!existsSync(csv)) writeFileSync(csv, 'date_jst,cake_usd,bnb_usd,usdjpy,wallet_cake,wallet_bnb,value_jpy\n');
-  appendFileSync(csv, [ymd(today), cake?.price ?? '', bnb?.price ?? '', fx ?? '', bal?.cake ?? '', bal?.bnb ?? '', valueJpy !== null ? Math.round(valueJpy) : ''].join(',') + '\n');
+  appendFileSync(csv, [ymd(today), cake?.price ?? '', bnb?.price ?? '', fx ?? '', bal ? bal.cake + bal.lpCake : '', bal ? bal.bnb + bal.lpBnb : '', valueJpy !== null ? Math.round(valueJpy) : ''].join(',') + '\n');
   await telegramNotify(text);
 }
 
@@ -187,9 +203,11 @@ async function weekly() {
   }
   md2.push('');
   if (bal && cake && bnb) {
-    const vUsd = bal.cake * cake.price + bal.bnb * bnb.price;
+    const lpUsd = bal.lpCake * cake.price + bal.lpBnb * bnb.price;
+    const vUsd = bal.cake * cake.price + bal.bnb * bnb.price + lpUsd;
     md2.push('## ボット用ウォレット', '');
     md2.push(`- CAKE：${bal.cake.toFixed(4)}`, `- BNB：${bal.bnb.toFixed(5)}（次の積立とガス代用）`);
+    if (lpUsd > 0) md2.push(`- LP（CAKE-BNBプールに預け入れ中）：CAKE ${bal.lpCake.toFixed(4)} + BNB ${bal.lpBnb.toFixed(5)}（約${lpUsd.toFixed(2)}ドル）`);
     md2.push(`- 合計：約${vUsd.toFixed(2)}ドル${fx ? `（約${yen(vUsd * fx)}）` : ''}`, '');
   }
   md2.push('## 今週の積立', '');
