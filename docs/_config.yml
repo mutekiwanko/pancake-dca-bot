@@ -3,3 +3,8 @@ description: GitHub初心者の無敵わんこが、AIと一緒に積立ボッ�
 author: 無敵わんこ
 lang: ja
 theme: jekyll-theme-cayman
+url: https://mutekiwanko.github.io
+baseurl: /pancake-dca-bot
+plugins:
+  - jekyll-sitemap
+  - jekyll-seo-tag
