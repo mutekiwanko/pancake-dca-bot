@@ -21,7 +21,8 @@
     "report": "node --env-file-if-exists=.env.alert report/report.mjs --daily --dry",
     "report:weekly": "node --env-file-if-exists=.env.alert report/report.mjs --weekly --dry",
     "binance": "node --env-file-if-exists=.env.alert --env-file=.env.binance binance/balance.mjs",
-    "binance:send": "node --env-file-if-exists=.env.alert --env-file=.env.binance binance/balance.mjs --send"
+    "binance:send": "node --env-file-if-exists=.env.alert --env-file=.env.binance binance/balance.mjs --send",
+    "lp": "node --env-file=.env --env-file=.env.mainnet bot/lp.mjs"
   },
   "dependencies": {
     "viem": "2.x"

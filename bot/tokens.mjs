@@ -33,6 +33,12 @@ export const NETWORKS = {
       ETH: '0x2170Ed0880ac9A755fd29B2688956BD959F933F8',
       BTCB: '0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c',
     },
+    // 流動性提供（LP）で使ってよいペア。
+    // 2026-12-16 に V2 ルーターの factory()（0xcA14…0c73）→ getPair(CAKE, WBNB) をチェーン上で読んで確認。
+    // bot/lp.mjs は実行のたびに同じ確認をして、一致しなければ止まる。
+    v2Pairs: {
+      'CAKE-BNB': '0x0eD7e52944161450477ee417DE9Cd3a859b14fD0',
+    },
   },
 };
 

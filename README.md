@@ -72,6 +72,18 @@ npm run diagnose:mainnet                 # 本番の残高と見積もりを確�
 npm run dca:mainnet                      # 既定は見積もりのみ。実取引は DRY_RUN=false と CONFIRM_MAINNET=yes の両方が必要
 ```
 
+## 流動性提供（LP）: CAKE-BNB プールに預ける
+
+積み立てた CAKE と同じ価値の BNB を、PancakeSwap V2 の CAKE-BNB プールに預けて、取引手数料（0.25% のうち 0.17%）を受け取る実験です。設定は積立ボットと同じ二重ロック（`.env.mainnet` の `DRY_RUN` / `CONFIRM_MAINNET`）を使います。
+
+```bash
+npm run lp -- status                 # 預け入れ状況と「ただ持っていた場合」との比較
+npm run lp -- add --cake all         # 手持ちのCAKE全部＋同じ価値のBNBを預ける（DRY RUNなら見積もりだけ）
+npm run lp -- remove --percent 100   # 全部引き出す
+```
+
+記録は [`logs/lp.csv`](logs/lp.csv) に残ります。
+
 ## おまけ：EMAクロスのアラート（売買はしない）
 
 CAKE / BNB / BTC / NEAR / ARB / XRP / ZEC / LTC / ADA（USDT建て・15分足）で、EMA20 と EMA50 のクロスを見張って知らせるだけのツールです。価格は Binance の公開データ（APIキー不要）から取得します。**売買はしません。判断は自分で。**

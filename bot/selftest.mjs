@@ -7,6 +7,7 @@ import { NETWORKS } from './tokens.mjs';
 import { putPrivateKey } from './new-wallet.mjs';
 import { closedCandles, detectCross, ema } from '../alert/ema.mjs';
 import { sign } from '../binance/balance.mjs';
+import { parseArgs as lpArgs } from './lp.mjs';
 
 const ok = (name, fn) => {
   fn();
@@ -85,4 +86,8 @@ ok('Binance APIの署名が公式ドキュメントの例と一致する', () =>
   const q = 'symbol=LTCBTC&side=BUY&type=LIMIT&timeInForce=GTC&quantity=1&price=0.1&recvWindow=5000&timestamp=1499827319559';
   assert.equal(sign(q, secret), 'c8db56825ae71d6d79447849e617115f4a920fa2acdcab2b053c4b2838bd6b71');
 });
+ok('LP: 知らないコマンドは拒否', () => assert.throws(() => lpArgs(['swapall'])));
+ok('LP: add には量の指定が必要', () => assert.throws(() => lpArgs(['add'])));
+ok('LP: remove は1〜100%だけ', () => { assert.throws(() => lpArgs(['remove', '--percent', '150'])); assert.equal(lpArgs(['remove', '--percent', '100']).opt.percent, '100'); });
+ok('LP: 許可リストのペアのアドレスは正しい形式', () => getAddress(NETWORKS.bsc.v2Pairs['CAKE-BNB']));
 console.log('すべて合格');
