@@ -68,7 +68,7 @@ async function main() {
       p.projectLink ? `報酬トークンのプロジェクト: ${p.projectLink}` : null,
       '',
       '⚠️ 参加する前に、報酬トークンに値段が付いているか（売れるか）と、日本から受け取って問題ないトークンかを確認しましょう。',
-      'https://pancakeswap.finance/pools?chain=bsc',
+      'https://pancake.xyz/pools?chain=bsc',
     ].filter((l) => l !== null).join('\n');
     console.log(`\n${text}`);
     await telegramNotify(text);

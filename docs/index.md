@@ -13,6 +13,10 @@ GitHub初心者の無敵わんこが、AI（Claude）に相談しながら、毎
 
 取引記録は [logs/trades.csv](https://github.com/mutekiwanko/pancake-dca-bot/blob/main/logs/trades.csv) から確認できます。
 
+## はじめての方へ
+
+- [Pancake（旧PancakeSwap）とは？名前変更・できること・日本から使うときの注意点](posts/004-what-is-pancake.md)
+
 ## 記事一覧
 
 - [第0回：GitHub初心者がClaudeに聞きながら、積立BOTの「土台」を1時間で作ってみた](posts/000-repository-and-security.md)
