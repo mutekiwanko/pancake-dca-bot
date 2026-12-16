@@ -1,0 +1,89 @@
+<!-- start custom head snippets -->
+{% include head-custom-google-analytics.html %}
+
+{% if page.url contains '/posts/' or page.url contains '/weekly/' %}
+<!-- 記事ページの目次（見出しから自動で作る。広い画面では右に固定、スマホでは本文の上に表示） -->
+<style>
+  .main-content.has-toc { max-width: 76rem; }
+  .toc-layout { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 2.5rem; align-items: start; }
+  .toc-body { min-width: 0; }
+  .toc { position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow-y: auto;
+         background: #f6f8fa; border-radius: 8px; padding: 1rem 0.75rem; font-size: 0.9rem; line-height: 1.5; }
+  .toc summary { font-weight: 700; color: #606c71; cursor: pointer; padding: 0 0.5rem 0.5rem; list-style: none; }
+  .toc summary::-webkit-details-marker { display: none; }
+  .toc ol { list-style: none; margin: 0; padding: 0; }
+  .toc li { margin: 0; }
+  .toc a { display: block; padding: 0.35rem 0.6rem; border-radius: 6px; color: #444; text-decoration: none; }
+  .toc a:hover { background: #e8ecef; text-decoration: none; }
+  .toc a.active { background: #e3eeea; color: #157878; font-weight: 700; }
+  .toc .toc-h3 a { padding-left: 1.4rem; font-size: 0.85rem; color: #666; }
+  @media (max-width: 64em) {
+    .toc-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .toc { position: static; max-height: none; order: -1; margin-bottom: 1.5rem; }
+  }
+</style>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var main = document.querySelector('.main-content');
+    if (!main) return;
+    // 「この連載の記事」などのおまけの見出しは目次に入れない
+    var skip = /この連載の記事/;
+    var heads = Array.prototype.filter.call(main.querySelectorAll('h2, h3'), function (h) {
+      return !skip.test(h.textContent);
+    });
+    if (heads.length < 3) return;
+
+    var nav = document.createElement('details');
+    nav.className = 'toc';
+    nav.open = true;
+    nav.innerHTML = '<summary>目次</summary>';
+    var list = document.createElement('ol');
+    var links = [];
+    heads.forEach(function (h, i) {
+      if (!h.id) h.id = 'toc-' + i;
+      var li = document.createElement('li');
+      li.className = 'toc-' + h.tagName.toLowerCase();
+      var a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = h.textContent;
+      li.appendChild(a);
+      list.appendChild(li);
+      links.push(a);
+    });
+    nav.appendChild(list);
+
+    // 本文（フッター以外）を左の列に、目次を右の列に並べる
+    var layout = document.createElement('div');
+    layout.className = 'toc-layout';
+    var body = document.createElement('div');
+    body.className = 'toc-body';
+    var footer = main.querySelector('.site-footer');
+    Array.prototype.slice.call(main.childNodes).forEach(function (n) {
+      if (n !== footer) body.appendChild(n);
+    });
+    layout.appendChild(body);
+    layout.appendChild(nav);
+    main.insertBefore(layout, footer);
+    main.classList.add('has-toc');
+
+    // スマホでは最初は閉じておく
+    if (window.matchMedia('(max-width: 64em)').matches) nav.open = false;
+
+    // いま読んでいる見出しを目次で強調する
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var current = 0;
+      heads.forEach(function (h, i) {
+        if (h.getBoundingClientRect().top < 120) current = i;
+      });
+      links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  });
+</script>
+{% endif %}
+<!-- end custom head snippets -->
