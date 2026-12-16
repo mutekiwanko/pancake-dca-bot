@@ -24,6 +24,10 @@ GitHub初心者の無敵わんこが、AI（Claude）に相談しながら、毎
 - [第2回：売買サインを3つの期間で検証したら「ほぼ持ちっぱなし」になった。そして口座を2つ持つことにした](posts/002-alert-backtest-two-accounts.md)
 - [第3回：PancakeSwapでしかできないことを始めよう。まずは650円で「流動性提供（LP）」をやってみた](posts/003-first-liquidity.md)
 
+## 番外編
+
+- [GitHub初心者が、GitHub Pagesで0円ブログを作ってGoogleに登録するまで](posts/005-github-pages-blog.md)
+
 ---
 
 ※ 個人の実験記録であり、投資の勧誘や助言ではありません。
