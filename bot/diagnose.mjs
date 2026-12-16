@@ -6,6 +6,7 @@
 //   別のRPCで試すとき（PowerShell）: $env:RPC_URL="https://bsc-testnet-rpc.publicnode.com"; npm run diagnose
 import { createPublicClient, erc20Abi, formatUnits, getAddress, http, parseEther, zeroAddress } from 'viem';
 import { bsc, bscTestnet } from 'viem/chains';
+import { privateKeyToAccount } from 'viem/accounts';
 import { NETWORKS } from './tokens.mjs';
 
 const ROUTER_ABI = [
@@ -99,6 +100,19 @@ for (const [sym, a] of Object.entries(net.tokens)) {
     console.log(`  [OK] ${sym.padEnd(5)} ${t} … ${info}`);
   } catch (e) {
     console.log(`  [??] ${sym.padEnd(5)} ${t} … 読み取り失敗: ${short(e)}`);
+  }
+}
+// ボット用ウォレットの残高（.env に PRIVATE_KEY があるときだけ。鍵そのものは表示しない）
+let pk = (process.env.PRIVATE_KEY || '').trim();
+if (pk) {
+  if (!pk.startsWith('0x')) pk = `0x${pk}`;
+  try {
+    const { address } = privateKeyToAccount(pk);
+    const bal = await client.getBalance({ address });
+    console.log(`\nボット用ウォレット ${address}`);
+    console.log(`  BNB残高: ${formatUnits(bal, 18)}${bal === 0n ? '（まだ届いていません）' : ''}`);
+  } catch (e) {
+    console.log('\n[NG] PRIVATE_KEY の形式が正しくありません（中身は表示しません）');
   }
 }
 console.log('\n診断おわり（取引は送っていません）');
