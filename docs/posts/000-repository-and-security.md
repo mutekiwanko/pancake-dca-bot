@@ -161,4 +161,6 @@ DRY RUN のため取引は送っていません。logs/trades.csv に見積も�
 
 ---
 
+🐶 **毎日の積立日記は X で発信中**：[@super_neet_30](https://x.com/super_neet_30)
+
 *このブログのコードと取引記録は、すべて [GitHub](https://github.com/mutekiwanko/pancake-dca-bot) で公開しています。*
