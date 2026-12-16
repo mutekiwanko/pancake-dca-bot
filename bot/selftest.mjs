@@ -6,6 +6,7 @@ import { StopError, buildPath, loadConfig } from './dca.mjs';
 import { NETWORKS } from './tokens.mjs';
 import { putPrivateKey } from './new-wallet.mjs';
 import { closedCandles, detectCross, ema } from '../alert/ema.mjs';
+import { sign } from '../binance/balance.mjs';
 
 const ok = (name, fn) => {
   fn();
@@ -78,5 +79,10 @@ ok('価格が上がり続けたあと下がるとデッドクロスが出る', (
   let found = null;
   for (let i = 51; i <= closes.length; i++) found = found || detectCross(f.slice(0, i), s.slice(0, i));
   assert.equal(found, 'DEAD');
+});
+ok('Binance APIの署名が公式ドキュメントの例と一致する', () => {
+  const secret = 'NhqPtmdSJYdKjVHjA7PZj4Mge3R5YNiP1e3UZjInClVN65XAbvqqM6A7H5fATj0j';
+  const q = 'symbol=LTCBTC&side=BUY&type=LIMIT&timeInForce=GTC&quantity=1&price=0.1&recvWindow=5000&timestamp=1499827319559';
+  assert.equal(sign(q, secret), 'c8db56825ae71d6d79447849e617115f4a920fa2acdcab2b053c4b2838bd6b71');
 });
 console.log('すべて合格');

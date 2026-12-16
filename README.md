@@ -95,6 +95,16 @@ npm run report          # 日報をパソコンで表示（送信・保存はし
 npm run report:weekly   # 週報の下書きを表示
 ```
 
+## Binance Japan の残高（読み取り専用API・パソコンで実行）
+
+Binance の口座用APIは、GitHub のサーバーがある地域からは使えないため、**自分のパソコン（日本）で実行**します。キーは読み取り専用のみ受け付け、残高は GitHub には記録しません（Telegram と、GitHub に上がらない `private/` フォルダだけ）。
+
+```bash
+copy .env.binance.example .env.binance   # 読み取り専用キーを入れる
+npm run binance                          # 残高を表示
+npm run binance:send                     # Telegram に送る（タスクスケジューラ用: binance\run-daily.cmd）
+```
+
 ## ブログ
 
 📖 **https://mutekiwanko.github.io/pancake-dca-bot/**

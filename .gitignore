@@ -4,6 +4,7 @@
 !.env.example
 !.env.mainnet.example
 !.env.alert.example
+!.env.binance.example
 *.key
 *.pem
 *keystore*

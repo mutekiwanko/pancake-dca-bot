@@ -19,7 +19,9 @@
     "alert:test": "node --env-file-if-exists=.env.alert alert/ema-alert.mjs --test-notify",
     "telegram:setup": "node --env-file=.env.alert alert/telegram-setup.mjs",
     "report": "node --env-file-if-exists=.env.alert report/report.mjs --daily --dry",
-    "report:weekly": "node --env-file-if-exists=.env.alert report/report.mjs --weekly --dry"
+    "report:weekly": "node --env-file-if-exists=.env.alert report/report.mjs --weekly --dry",
+    "binance": "node --env-file-if-exists=.env.alert --env-file=.env.binance binance/balance.mjs",
+    "binance:send": "node --env-file-if-exists=.env.alert --env-file=.env.binance binance/balance.mjs --send"
   },
   "dependencies": {
     "viem": "2.x"
