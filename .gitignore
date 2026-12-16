@@ -28,3 +28,6 @@ private/
 drafts-private/
 screenshots-raw/
 
+
+# 旧バージョンのアラートが作っていた状態ファイル（今は使わない）
+alert/.state.json
