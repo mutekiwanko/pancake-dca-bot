@@ -4,7 +4,7 @@ GitHub初心者が、AIに相談しながら暗号資産の積立ボットを作
 
 ## 記事一覧
 
-- 第0回：GitHub初心者がClaudeに聞きながら、リポジトリを作ってアカウントの守りを固めるまで（準備中）
+- [第0回：GitHub初心者がClaudeに聞きながら、積立BOTの「土台」を1時間で作ってみた](posts/000-repository-and-security.md)（下書き）
 
 ---
 
