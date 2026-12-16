@@ -141,11 +141,12 @@ async function main() {
     if (myLp > 0n && px && (inCake > 0 || inBnb > 0)) {
       const nowUsd = Number(formatUnits(myPoolCake, 18)) * px.cake + Number(formatUnits(myPoolBnb, 18)) * px.bnb;
       const holdUsd = inCake * px.cake + inBnb * px.bnb;
-      const diff = ((nowUsd / holdUsd - 1) * 100).toFixed(2);
+      const d = (nowUsd / holdUsd - 1) * 100;
+      const diff = `${d >= 0.005 ? '+' : d <= -0.005 ? '' : '±'}${Math.abs(d) < 0.005 ? '0.00' : d.toFixed(2)}`;
       console.log(`\n成績（今の価格で計算）`);
       console.log(`  LPとして預けている分: 約${nowUsd.toFixed(2)}ドル`);
       console.log(`  預けずに持っていた場合: 約${holdUsd.toFixed(2)}ドル`);
-      console.log(`  差: ${diff >= 0 ? '+' : ''}${diff}%（手数料収入 − インパーマネントロス）`);
+      console.log(`  差: ${diff}%（手数料収入 − インパーマネントロス）`);
     }
     return;
   }
