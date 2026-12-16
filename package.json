@@ -17,7 +17,9 @@
     "alert": "node --env-file-if-exists=.env.alert alert/ema-alert.mjs",
     "alert:once": "node --env-file-if-exists=.env.alert alert/ema-alert.mjs --once",
     "alert:test": "node --env-file-if-exists=.env.alert alert/ema-alert.mjs --test-notify",
-    "telegram:setup": "node --env-file=.env.alert alert/telegram-setup.mjs"
+    "telegram:setup": "node --env-file=.env.alert alert/telegram-setup.mjs",
+    "report": "node --env-file-if-exists=.env.alert report/report.mjs --daily --dry",
+    "report:weekly": "node --env-file-if-exists=.env.alert report/report.mjs --weekly --dry"
   },
   "dependencies": {
     "viem": "2.x"

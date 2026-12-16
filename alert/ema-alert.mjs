@@ -28,6 +28,8 @@ const SLOW = Number(process.env.ALERT_SLOW || 50);
 const DISCORD = (process.env.DISCORD_WEBHOOK_URL || '').trim();
 const TG_TOKEN = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
 const TG_CHAT = (process.env.TELEGRAM_CHAT_ID || '').trim();
+// 通知するサインの種類（既定は買いサインのみ。売りサインも欲しいときは GOLDEN,DEAD）
+const SIGNALS = (process.env.ALERT_SIGNALS || 'GOLDEN').split(',').map((s) => s.trim().toUpperCase());
 const DESKTOP = (process.env.DESKTOP_NOTIFY || 'true').toLowerCase() !== 'false';
 const INTERVAL_MS = { '1m': 6e4, '5m': 3e5, '15m': 9e5, '30m': 18e5, '1h': 36e5, '4h': 144e5 }[INTERVAL];
 if (!INTERVAL_MS) throw new Error(`ALERT_INTERVAL は 1m/5m/15m/30m/1h/4h のどれかにしてください（今: ${INTERVAL}）`);
@@ -162,7 +164,7 @@ async function checkAll(sent, { lookback = 1, silent = false } = {}) {
 
       for (let i = Math.max(SLOW, n - lookback); i < n; i++) {
         const signal = detectCross(f.slice(0, i + 1), s.slice(0, i + 1));
-        if (!signal) continue;
+        if (!signal || !SIGNALS.includes(signal)) continue;
         const c = candles[i];
         const key = keyOf(symbol, c.openTime);
         if (sent.has(key)) continue;
@@ -191,6 +193,7 @@ async function main() {
   const ci = args.includes('--ci');
   console.log('EMAクロス アラート（売買はしません。判断はご自身で）');
   console.log(`銘柄: ${SYMBOLS.join(', ')}`);
+  console.log(`サイン: ${SIGNALS.map((x) => (x === 'GOLDEN' ? '買い（ゴールデンクロス）' : x === 'DEAD' ? '売り（デッドクロス）' : x)).join('、')}`);
   const routes = [
     !ci && DESKTOP && process.platform === 'win32' ? 'デスクトップ通知' : null,
     TG_TOKEN && TG_CHAT ? 'Telegram' : null,

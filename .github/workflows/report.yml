@@ -1,0 +1,54 @@
+# 積立日記レポート: 毎日21時（日本時間）に日報を Telegram へ、日曜は週報の下書きも作る。
+# 必要な Secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID（アラートと共通）
+name: report
+
+on:
+  schedule:
+    - cron: '7 12 * * *' # 毎日 21:07（日本時間）
+  workflow_dispatch:
+    inputs:
+      weekly:
+        description: '週報も作る'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # logs/daily.csv と docs/weekly/ をコミットするため
+
+concurrency:
+  group: report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      ALERT_SYMBOLS: ${{ vars.ALERT_SYMBOLS }}
+      REPORT_WALLET: '0x687f756f6c7F804292825b0543F871b0aacd5256' # ボット用ウォレット（公開アドレス。秘密鍵ではない）
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - name: Daily report
+        run: node report/report.mjs --daily
+      - name: Weekly report (Sunday JST)
+        if: ${{ inputs.weekly || github.event_name == 'schedule' }}
+        run: |
+          if [ "${{ inputs.weekly }}" = "true" ] || [ "$(TZ=Asia/Tokyo date +%u)" = "7" ]; then
+            node report/report.mjs --weekly
+          fi
+      - name: Commit
+        run: |
+          if [ -n "$(git status --porcelain logs docs)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add logs docs
+            git commit -m "積立日記レポートを追加"
+            git pull --rebase --quiet
+            git push --quiet
+          fi

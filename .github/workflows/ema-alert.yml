@@ -31,6 +31,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           ALERT_SYMBOLS: ${{ vars.ALERT_SYMBOLS }}
           ALERT_INTERVAL: ${{ vars.ALERT_INTERVAL || '15m' }}
+          ALERT_SIGNALS: ${{ vars.ALERT_SIGNALS || 'GOLDEN' }}
       - name: Commit alert log
         run: |
           if [ -n "$(git status --porcelain logs/alerts.csv)" ]; then

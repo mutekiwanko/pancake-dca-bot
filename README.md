@@ -84,6 +84,15 @@ npm run alert                        # 監視スタート（Ctrl + C で停止�
 
 サインの記録は [`logs/alerts.csv`](logs/alerts.csv) に残ります。
 
+## 積立日記レポート（日報・週報）
+
+GitHub Actions（[`report.yml`](.github/workflows/report.yml)）が、毎日21時（日本時間）に日報を Telegram に送ります。CAKE と BNB の価格・24時間/7日間の変化、ボット用ウォレットの残高、積立の累計、ウォッチ銘柄の動き、買いサイン、そのまま投稿できる短文が入ります。日曜は週報の下書き（[`docs/weekly/`](docs/weekly/)）も自動で作ります。
+
+```bash
+npm run report          # 日報をパソコンで表示（送信・保存はしない）
+npm run report:weekly   # 週報の下書きを表示
+```
+
 ## ブログ
 
 📖 **https://mutekiwanko.github.io/pancake-dca-bot/**
