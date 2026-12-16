@@ -1,6 +1,6 @@
 @echo off
-rem Windows のタスクスケジューラから毎日呼び出す用。Binance Japan の残高を Telegram に送る。
-rem 実行結果は private\binance-task.log に残る（GitHub には上がらない）。
+rem Called daily by Windows Task Scheduler: send Binance Japan balance to Telegram.
+rem Output is saved to private\binance-task.log (not uploaded to GitHub).
 cd /d "%~dp0.."
 if not exist private mkdir private
 echo ==== %date% %time% >> private\binance-task.log
