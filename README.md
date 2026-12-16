@@ -80,6 +80,8 @@ npm run alert:test                   # 通知が届くかテスト
 npm run alert                        # 監視スタート（Ctrl + C で停止）
 ```
 
+**パソコンを閉じても動かす場合**は、GitHub Actions（[`ema-alert.yml`](.github/workflows/ema-alert.yml)）が15分ごとにチェックして Telegram に通知します。リポジトリの Secrets に `TELEGRAM_BOT_TOKEN` と `TELEGRAM_CHAT_ID` を登録すると動き始めます（チャットIDは `npm run telegram:setup` で調べられます）。
+
 サインの記録は [`logs/alerts.csv`](logs/alerts.csv) に残ります。
 
 ## ブログ

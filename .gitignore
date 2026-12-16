@@ -28,5 +28,3 @@ private/
 drafts-private/
 screenshots-raw/
 
-# アラートの内部状態
-alert/.state.json

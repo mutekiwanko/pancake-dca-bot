@@ -1,14 +1,15 @@
 // EMA20/50 クロスのアラート（売買はしません。サインが出たら知らせるだけ）
 //
 // - 価格データ: Binance の公開マーケットデータ（data-api.binance.vision）。APIキー不要
-// - 判定: 確定した15分足で EMA20 が EMA50 を上抜け（ゴールデンクロス）/ 下抜け（デッドクロス）
-// - 通知: 画面表示＋音、Windows のデスクトップ通知、（設定すれば）Discord
-// - 記録: logs/alerts.csv
+// - 判定: 確定した足で EMA20 が EMA50 を上抜け（ゴールデンクロス）/ 下抜け（デッドクロス）
+// - 通知: 画面表示＋音、Windows のデスクトップ通知、Telegram、Discord（設定したものだけ）
+// - 記録: logs/alerts.csv（同じサインを二重に通知しないための記録も兼ねる）
 //
 // 使い方:
-//   npm run alert             … 起動して15分ごとに監視（止めるときは Ctrl + C）
-//   npm run alert:test        … 通知が届くかのテスト（1回鳴らして終了）
+//   npm run alert             … パソコンで監視（15分ごと。止めるときは Ctrl + C）
+//   npm run alert:test        … 通知が届くかのテスト（1回送って終了）
 //   npm run alert:once        … 1回だけチェックして終了
+//   node alert/ema-alert.mjs --ci … GitHub Actions 用（1回チェック。実行の遅れに備えて直近1時間の足も見返す）
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { dirname, join } from 'node:path';
@@ -17,7 +18,6 @@ import { closedCandles, detectCross, ema } from './ema.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ALERT_LOG = join(ROOT, 'logs', 'alerts.csv');
-const STATE_FILE = join(ROOT, 'alert', '.state.json'); // 同じサインを二重に通知しないための記憶（GitHubには上げない）
 const API = 'https://data-api.binance.vision/api/v3/klines';
 
 const SYMBOLS = (process.env.ALERT_SYMBOLS || 'CAKEUSDT,BNBUSDT,BTCUSDT,NEARUSDT,ARBUSDT')
@@ -26,6 +26,8 @@ const INTERVAL = process.env.ALERT_INTERVAL || '15m';
 const FAST = Number(process.env.ALERT_FAST || 20);
 const SLOW = Number(process.env.ALERT_SLOW || 50);
 const DISCORD = (process.env.DISCORD_WEBHOOK_URL || '').trim();
+const TG_TOKEN = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
+const TG_CHAT = (process.env.TELEGRAM_CHAT_ID || '').trim();
 const DESKTOP = (process.env.DESKTOP_NOTIFY || 'true').toLowerCase() !== 'false';
 const INTERVAL_MS = { '1m': 6e4, '5m': 3e5, '15m': 9e5, '30m': 18e5, '1h': 36e5, '4h': 144e5 }[INTERVAL];
 if (!INTERVAL_MS) throw new Error(`ALERT_INTERVAL は 1m/5m/15m/30m/1h/4h のどれかにしてください（今: ${INTERVAL}）`);
@@ -33,12 +35,17 @@ if (!INTERVAL_MS) throw new Error(`ALERT_INTERVAL は 1m/5m/15m/30m/1h/4h のど
 const LABEL = { GOLDEN: '🟢 ゴールデンクロス（買いサイン）', DEAD: '🔴 デッドクロス（売りサイン）' };
 const fmt = (n) => (n >= 100 ? n.toFixed(2) : n >= 1 ? n.toFixed(4) : n.toPrecision(4));
 const jst = (ms) => new Date(ms).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', hour12: false });
+const keyOf = (symbol, openTime) => `${symbol}|${INTERVAL}|${new Date(openTime).toISOString()}`;
 
-function loadState() {
-  try { return JSON.parse(readFileSync(STATE_FILE, 'utf8')); } catch { return {}; }
-}
-function saveState(state) {
-  writeFileSync(STATE_FILE, JSON.stringify(state, null, 2));
+// これまでに通知したサイン（alerts.csv から読む）
+function loadSent() {
+  const sent = new Set();
+  if (!existsSync(ALERT_LOG)) return sent;
+  for (const line of readFileSync(ALERT_LOG, 'utf8').split(/\r?\n/).slice(1)) {
+    const c = line.split(',');
+    if (c.length >= 5) sent.add(`${c[1]}|${c[2]}|${c[4]}`);
+  }
+  return sent;
 }
 
 async function fetchKlines(symbol) {
@@ -46,21 +53,17 @@ async function fetchKlines(symbol) {
   const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
   if (!res.ok) {
     const body = await res.text().catch(() => '');
-    throw new Error(`${symbol}: HTTP ${res.status} ${body.slice(0, 120)}`);
+    throw new Error(`HTTP ${res.status} ${body.slice(0, 120)}`);
   }
   return res.json();
 }
 
 // ---------- 通知 ----------
-function beep() {
-  process.stdout.write('\x07');
-}
-
-// Windows のデスクトップ通知（Windows PowerShell 5.1 の機能を使う。文字は環境変数で渡すので安全）
 function desktopNotify(title, body) {
   if (!DESKTOP || process.platform !== 'win32') return;
+  process.stdout.write('\x07');
+  // Windows PowerShell 5.1 のデスクトップ通知。文字は環境変数で渡すので、内容がコマンドとして実行されることはない
   const script = `
-$ErrorActionPreference = 'Stop'
 try {
   [void][Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime]
   $x = [Windows.UI.Notifications.ToastNotificationManager]::GetTemplateContent([Windows.UI.Notifications.ToastTemplateType]::ToastText02)
@@ -80,6 +83,27 @@ Start-Sleep -Milliseconds 800`;
   child.on('error', () => {}); // 通知に失敗しても監視は止めない
 }
 
+export async function telegramNotify(text, token = TG_TOKEN, chatId = TG_CHAT) {
+  if (!token || !chatId) return false;
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ chat_id: chatId, text, disable_web_page_preview: true }),
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!res.ok) {
+      // エラー表示にトークンが混ざらないよう、ステータスだけ出す
+      console.log(`  （Telegram への送信に失敗: HTTP ${res.status}）`);
+      return false;
+    }
+    return true;
+  } catch {
+    console.log('  （Telegram への送信に失敗: 通信エラー）');
+    return false;
+  }
+}
+
 async function discordNotify(text) {
   if (!DISCORD) return;
   if (!/^https:\/\/(discord\.com|discordapp\.com)\/api\/webhooks\//.test(DISCORD)) {
@@ -94,14 +118,14 @@ async function discordNotify(text) {
       signal: AbortSignal.timeout(10000),
     });
     if (!res.ok) console.log(`  （Discord への送信に失敗: HTTP ${res.status}）`);
-  } catch (e) {
-    console.log(`  （Discord への送信に失敗: ${e.message}）`);
+  } catch {
+    console.log('  （Discord への送信に失敗: 通信エラー）');
   }
 }
 
 async function notify(title, body) {
-  beep();
   desktopNotify(title, body);
+  await telegramNotify(`${title}\n${body}`);
   await discordNotify(`**${title}**\n${body}`);
 }
 
@@ -116,69 +140,93 @@ function logAlert(row) {
 }
 
 // ---------- 1回分のチェック ----------
-async function checkAll(state, { quietStart = false } = {}) {
+// lookback: 直近の何本の確定足までクロスを見返すか（CI は実行の遅れに備えて多めに見る）
+// silent: true なら通知せず「通知済み」として覚えるだけ（パソコン版の起動直後に古いサインで鳴らさないため）
+async function checkAll(sent, { lookback = 1, silent = false } = {}) {
   const now = Date.now();
   console.log(`\n[${jst(now)}] チェック（${INTERVAL}足・EMA${FAST}/${SLOW}）`);
+  let alerts = 0;
   for (const symbol of SYMBOLS) {
     try {
       const candles = closedCandles(await fetchKlines(symbol), now);
       const closes = candles.map((c) => c.close);
       const f = ema(closes, FAST);
       const s = ema(closes, SLOW);
-      const last = candles[candles.length - 1];
-      const fLast = f[f.length - 1];
-      const sLast = s[s.length - 1];
-      if (fLast === null || sLast === null) {
+      const n = candles.length;
+      if (f[n - 1] === null || s[n - 1] === null) {
         console.log(`  ${symbol.padEnd(9)} データ不足`);
         continue;
       }
-      const signal = detectCross(f, s);
-      const trend = fLast > sLast ? '上向き（EMA20 > EMA50）' : '下向き（EMA20 < EMA50）';
-      console.log(`  ${symbol.padEnd(9)} 終値 ${fmt(last.close).padStart(10)}  ${trend}${signal ? '  ← ' + LABEL[signal] : ''}`);
+      const trend = f[n - 1] > s[n - 1] ? '上向き（EMA20 > EMA50）' : '下向き（EMA20 < EMA50）';
+      console.log(`  ${symbol.padEnd(9)} 終値 ${fmt(closes[n - 1]).padStart(10)}  ${trend}`);
 
-      const key = `${symbol}:${INTERVAL}`;
-      if (signal && state[key] !== last.openTime) {
-        state[key] = last.openTime;
-        saveState(state);
-        if (quietStart) continue; // 起動直後の足は記録だけ（古いサインで鳴らさない）
+      for (let i = Math.max(SLOW, n - lookback); i < n; i++) {
+        const signal = detectCross(f.slice(0, i + 1), s.slice(0, i + 1));
+        if (!signal) continue;
+        const c = candles[i];
+        const key = keyOf(symbol, c.openTime);
+        if (sent.has(key)) continue;
+        sent.add(key);
+        if (silent) continue;
         const title = `${symbol} ${LABEL[signal]}`;
-        const body = `${INTERVAL}足 ${jst(last.openTime)}〜 終値 ${fmt(last.close)} USDT / EMA${FAST} ${fmt(fLast)} ・ EMA${SLOW} ${fmt(sLast)}`;
+        const body = `${INTERVAL}足 ${jst(c.openTime)}〜 終値 ${fmt(c.close)} USDT\nEMA${FAST} ${fmt(f[i])} ・ EMA${SLOW} ${fmt(s[i])}`;
+        console.log(`    → ${title}`);
         await notify(title, body);
-        logAlert({ symbol, signal, openTime: last.openTime, close: last.close, fast: fLast, slow: sLast });
+        logAlert({ symbol, signal, openTime: c.openTime, close: c.close, fast: f[i], slow: s[i] });
+        alerts++;
       }
     } catch (e) {
       console.log(`  ${symbol.padEnd(9)} 取得失敗: ${e.message}`);
     }
   }
+  return alerts;
 }
 
-// 次の足が確定した少しあと（+10秒）まで待つ
 function msUntilNextCandle() {
-  const now = Date.now();
-  return INTERVAL_MS - (now % INTERVAL_MS) + 10_000;
+  return INTERVAL_MS - (Date.now() % INTERVAL_MS) + 10_000; // 次の足が確定した10秒後
 }
 
 async function main() {
   const args = process.argv.slice(2);
+  const ci = args.includes('--ci');
   console.log('EMAクロス アラート（売買はしません。判断はご自身で）');
   console.log(`銘柄: ${SYMBOLS.join(', ')}`);
-  console.log(`通知: 画面＋音${DESKTOP && process.platform === 'win32' ? '、デスクトップ通知' : ''}${DISCORD ? '、Discord' : ''}`);
+  const routes = [
+    !ci && DESKTOP && process.platform === 'win32' ? 'デスクトップ通知' : null,
+    TG_TOKEN && TG_CHAT ? 'Telegram' : null,
+    DISCORD ? 'Discord' : null,
+  ].filter(Boolean);
+  console.log(`通知: 画面表示${routes.length ? '、' + routes.join('、') : ''}`);
 
   if (args.includes('--test-notify')) {
-    await notify('テスト通知', 'アラートツールからの通知が届くかの確認です。');
+    await notify('テスト通知', 'EMAクロス アラートからの通知が届くかの確認です。');
     console.log('テスト通知を送りました。');
     return;
   }
 
-  const state = loadState();
-  // 起動直後に「すでに出ていたサイン」で鳴らないよう、最初の1回は記録だけ
-  await checkAll(state, { quietStart: !args.includes('--once') });
-  if (args.includes('--once')) return;
+  const sent = loadSent();
+  if (ci) {
+    if (!(TG_TOKEN && TG_CHAT) && !DISCORD) {
+      // 通知先がないまま記録だけ進むとサインを取りこぼすので、何もせずに終わる
+      console.log('\n通知先（TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID）が未設定のため、チェックを省略しました。');
+      return;
+    }
+    // GitHub Actions: 実行が遅れたり飛んだりしても取りこぼさないよう、直近1時間ぶんの足を見返す
+    const n = await checkAll(sent, { lookback: Math.max(2, Math.round(36e5 / INTERVAL_MS)) });
+    console.log(`\n通知 ${n} 件`);
+    return;
+  }
+  if (args.includes('--once')) {
+    await checkAll(sent);
+    return;
+  }
 
+  // パソコンで常駐: 起動直後の古いサインでは鳴らさない
+  await checkAll(sent, { silent: true });
   console.log('\n監視中です。止めるときは Ctrl + C を押してください。');
   for (;;) {
     await new Promise((r) => setTimeout(r, msUntilNextCandle()));
-    await checkAll(state);
+    await checkAll(sent);
   }
 }
 

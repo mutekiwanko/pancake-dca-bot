@@ -1,0 +1,43 @@
+# EMAクロスのアラートを GitHub のサーバーで15分ごとに実行し、Telegram に通知する。
+# パソコンの電源が切れていても動く。売買はしない。
+# 必要な Secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID（Settings → Secrets and variables → Actions）
+name: ema-alert
+
+on:
+  schedule:
+    - cron: '3,18,33,48 * * * *' # 15分足が確定した約3分後（混雑する毎時0分を避ける）
+  workflow_dispatch:
+
+permissions:
+  contents: write # logs/alerts.csv をコミットするため
+
+concurrency:
+  group: ema-alert
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Check EMA cross
+        run: node alert/ema-alert.mjs --ci
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ALERT_SYMBOLS: ${{ vars.ALERT_SYMBOLS }}
+          ALERT_INTERVAL: ${{ vars.ALERT_INTERVAL || '15m' }}
+      - name: Commit alert log
+        run: |
+          if [ -n "$(git status --porcelain logs/alerts.csv)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add logs/alerts.csv
+            git commit -m "アラート記録を追加"
+            git pull --rebase --quiet
+            git push --quiet
+          fi
