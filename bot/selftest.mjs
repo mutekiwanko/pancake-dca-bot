@@ -45,4 +45,11 @@ ok('新しいウォレット作成: 空欄の PRIVATE_KEY にだけ書き込む'
 ok('新しいウォレット作成: 既存の鍵は上書きしない', () => {
   assert.equal(putPrivateKey('PRIVATE_KEY=0xold', '0xnew'), null);
 });
+ok('ガス代の予備 BNB は既定 0.0005', () => {
+  assert.equal(loadConfig(base).gasReserve, 500000000000000n);
+});
+ok('本番の設定例（BNB→CAKE）が許可リストで通る', () => {
+  const c = loadConfig({ ...base, NETWORK: 'bsc', TOKEN_IN: 'BNB', TOKEN_OUT: 'CAKE' });
+  assert.equal(buildPath(c).length, 2);
+});
 console.log('すべて合格');

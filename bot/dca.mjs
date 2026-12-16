@@ -123,6 +123,10 @@ export function loadConfig(env = process.env) {
     fail('SLIPPAGE_BPS は 1〜300 の整数にしてください（50 = 0.5%）');
   }
 
+  // ガス代のために必ず残しておく BNB（既定 0.0005 BNB）
+  const gasReserveText = String(env.GAS_RESERVE_BNB ?? '0.0005').trim();
+  if (!(Number(gasReserveText) >= 0)) fail('GAS_RESERVE_BNB には 0 以上の数を入れてください');
+
   let privateKey = null;
   if (!dryRun) {
     privateKey = (env.PRIVATE_KEY || '').trim();
@@ -140,6 +144,7 @@ export function loadConfig(env = process.env) {
     tokenOut,
     amountInText: String(env.AMOUNT_IN).trim(),
     slippageBps,
+    gasReserve: parseUnits(gasReserveText, 18),
     privateKey,
   };
 }
@@ -231,7 +236,10 @@ async function main() {
   const balIn = await balanceOf(client, cfg, cfg.tokenIn, me);
   if (balIn < amountIn) fail(`${cfg.tokenIn} の残高が足りません（残高 ${formatUnits(balIn, decIn)}）`);
   const gasBal = await client.getBalance({ address: me });
-  if (gasBal === 0n) fail('ガス代用の BNB がありません');
+  const bnbAfter = cfg.tokenIn === NATIVE ? gasBal - amountIn : gasBal;
+  if (bnbAfter < cfg.gasReserve) {
+    fail(`取引後に残る BNB が少なすぎます（ガス代用に ${formatUnits(cfg.gasReserve, 18)} BNB 以上残す設定）`);
+  }
 
   const deadline = BigInt(Math.floor(Date.now() / 1000) + 600); // 10分
   let gasCost = 0n;

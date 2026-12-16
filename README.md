@@ -10,9 +10,10 @@ GitHub初心者が、AI（Claude）に相談しながら、PancakeSwapで毎月5
 
 | 項目 | 状態 |
 |---|---|
-| フェーズ | 🛠 準備中（テストネットで動作確認前） |
+| フェーズ | 🛠 準備中（本番で少額テスト前） |
 | 本番運用 | 未開始 |
 | 積立額 | 月5,000円相当（予定） |
+| 積立先 | BNB → CAKE |
 | 取引記録 | [`logs/trades.csv`](logs/trades.csv) |
 
 ## 構成
@@ -59,6 +60,14 @@ npm run new-wallet        # ボット専用ウォレットを作成（秘密鍵�
 ```
 
 表示されたアドレスにフォーセットでテスト用BNBを入れ、`.env` を `DRY_RUN=false` にして `npm run dca` を実行します。
+
+## 本番（BNB → CAKE）
+
+```bash
+copy .env.mainnet.example .env.mainnet   # 本番用の設定（GitHubには上がらない）
+npm run diagnose:mainnet                 # 本番の残高と見積もりを確認（読み取りのみ）
+npm run dca:mainnet                      # 既定は見積もりのみ。実取引は DRY_RUN=false と CONFIRM_MAINNET=yes の両方が必要
+```
 
 ## ブログ
 
