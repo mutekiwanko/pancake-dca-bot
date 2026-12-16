@@ -214,8 +214,9 @@ async function main() {
       console.log('\n通知先（TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID）が未設定のため、チェックを省略しました。');
       return;
     }
-    // GitHub Actions: 実行が遅れたり飛んだりしても取りこぼさないよう、直近1時間ぶんの足を見返す
-    const n = await checkAll(sent, { lookback: Math.max(2, Math.round(36e5 / INTERVAL_MS)) });
+    // GitHub Actions: 実行が遅れたり飛んだりしても取りこぼさないよう、直近6時間ぶんの足を見返す
+    // （同じサインは alerts.csv で二重に通知しない）
+    const n = await checkAll(sent, { lookback: Math.max(2, Math.round((6 * 36e5) / INTERVAL_MS)) });
     console.log(`\n通知 ${n} 件`);
     return;
   }

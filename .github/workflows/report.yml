@@ -37,7 +37,6 @@ jobs:
       - name: Daily report
         run: node report/report.mjs --daily
       - name: Weekly report (Sunday JST)
-        if: ${{ inputs.weekly || github.event_name == 'schedule' }}
         run: |
           if [ "${{ inputs.weekly }}" = "true" ] || [ "$(TZ=Asia/Tokyo date +%u)" = "7" ]; then
             node report/report.mjs --weekly

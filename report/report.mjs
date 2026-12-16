@@ -115,6 +115,12 @@ function signalsSince(sinceMs) {
 
 // ---------- 日報 ----------
 async function daily() {
+  // 同じ日に二重に送らない（定期実行と外部からの起動が重なったとき用）
+  const csvPath = join(ROOT, 'logs', 'daily.csv');
+  if (!DRY && !args.includes('--force') && existsSync(csvPath) && readFileSync(csvPath, 'utf8').includes(`\n${ymd(nowJst())},`)) {
+    console.log('今日の日報は送信済みなので、何もしません。');
+    return;
+  }
   const [d24, d7, fx, bal] = await Promise.all([tickers(null), tickers('7d'), usdJpy(), walletBalances()]);
   const today = nowJst();
   const cake = d24.CAKEUSDT;
@@ -240,6 +246,10 @@ async function weekly() {
   }
   const dir = join(ROOT, 'docs', 'weekly');
   mkdirSync(dir, { recursive: true });
+  if (existsSync(join(dir, `${date}.md`)) && !args.includes('--force')) {
+    console.log(`docs/weekly/${date}.md はもうあるので、作り直しません。`);
+    return;
+  }
   writeFileSync(join(dir, `${date}.md`), body);
 
   // 記事一覧にリンクを追加
