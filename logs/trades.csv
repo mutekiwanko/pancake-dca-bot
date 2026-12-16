@@ -1,1 +1,2 @@
 timestamp_utc,network,mode,token_in,amount_in,token_out,expected_out,min_out,actual_out,gas_cost_bnb,tx_hash,note
+2026-12-16T00:39:44.514Z,bsc-testnet,dry-run,BNB,0.01,BUSD,47.896745991780549772,47.657262261821647023,,,,quote only
