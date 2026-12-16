@@ -230,7 +230,7 @@ async function weekly() {
     md2.push('今週の買いサインはありませんでした。');
   }
   md2.push('', '## ひとこと', '', '<!-- ここに今週の感想を書く -->', '');
-  md2.push('🐶 **毎日の積立日記は X で発信中**：[@super_neet_30](https://x.com/super_neet_30)', '');
+  md2.push('🐶 **毎日の積立日記は X で発信中**：[@super_neet_30](https://x.com/super_neet_30)　／　📝 **初心者向けのやさしい解説は Note で**：[note.com/superwanko](https://note.com/superwanko)', '');
   md2.push('---', '', `*データ：Binance 公開マーケットデータ、BNB Smart Chain 上のウォレット残高${fx ? `、ドル円 ${fx.toFixed(2)}（[Rates By Exchange Rate API](https://www.exchangerate-api.com)）` : ''}*`);
 
   const body = md2.join('\n') + '\n';

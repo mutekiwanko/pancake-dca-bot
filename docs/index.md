@@ -9,7 +9,7 @@ GitHub初心者の無敵わんこが、AI（Claude）に相談しながら、毎
 
 メインは **PancakeSwap（DEX）でしかできないこと**（自作ボットでの積立、流動性提供、Syrup Pool など）を、少額で実際に試して全部公開すること。**Binance Japan** の口座は現状報告として発信しています。
 
-コード・取引記録・失敗も含めて、すべて [GitHub](https://github.com/mutekiwanko/pancake-dca-bot) で公開しています。毎日の積立日記は X（[@super_neet_30](https://x.com/super_neet_30)）で発信しています。
+コード・取引記録・失敗も含めて、すべて [GitHub](https://github.com/mutekiwanko/pancake-dca-bot) で公開しています。毎日の積立日記は X（[@super_neet_30](https://x.com/super_neet_30)）、初心者向けのやさしい解説は Note（[note.com/superwanko](https://note.com/superwanko)）で発信しています。
 
 取引記録は [logs/trades.csv](https://github.com/mutekiwanko/pancake-dca-bot/blob/main/logs/trades.csv) から確認できます。
 
