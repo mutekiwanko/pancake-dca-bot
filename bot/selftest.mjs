@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { getAddress } from 'viem';
 import { StopError, buildPath, loadConfig } from './dca.mjs';
 import { NETWORKS } from './tokens.mjs';
+import { putPrivateKey } from './new-wallet.mjs';
 
 const ok = (name, fn) => {
   fn();
@@ -37,5 +38,11 @@ ok('許可リストのアドレスはすべて正しい形式', () => {
     getAddress(n.v2Router);
     Object.values(n.tokens).forEach((a) => getAddress(a));
   }
+});
+ok('新しいウォレット作成: 空欄の PRIVATE_KEY にだけ書き込む', () => {
+  assert.match(putPrivateKey('A=1\nPRIVATE_KEY=\nB=2', '0xabc'), /^PRIVATE_KEY=0xabc$/m);
+});
+ok('新しいウォレット作成: 既存の鍵は上書きしない', () => {
+  assert.equal(putPrivateKey('PRIVATE_KEY=0xold', '0xnew'), null);
 });
 console.log('すべて合格');

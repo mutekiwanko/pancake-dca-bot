@@ -22,6 +22,8 @@ pancake-dca-bot/
 ├── bot/
 │   ├── dca.mjs        # 1回分の購入を実行するスクリプト
 │   ├── tokens.mjs     # 使ってよいトークンとコントラクトの許可リスト
+│   ├── new-wallet.mjs # ボット専用ウォレットの作成
+│   ├── diagnose.mjs   # 許可リストがチェーン上で有効かの診断（読み取りのみ）
 │   └── selftest.mjs   # 安全装置のテスト（ネット不要）
 ├── logs/trades.csv    # すべての取引の記録（見積もりも含む）
 ├── reports/           # 月次レポート
@@ -50,7 +52,13 @@ npm run check             # 安全装置のテスト
 npm run dca               # 見積もりだけ（DRY RUN）
 ```
 
-実際にテストネットで取引するには、ボット専用ウォレットにテスト用BNB（フォーセットで無料入手）を入れ、`.env` の `DRY_RUN=false` と `PRIVATE_KEY` を設定します。
+実際にテストネットで取引するには:
+
+```bash
+npm run new-wallet        # ボット専用ウォレットを作成（秘密鍵は .env にだけ保存、画面には出さない）
+```
+
+表示されたアドレスにフォーセットでテスト用BNBを入れ、`.env` を `DRY_RUN=false` にして `npm run dca` を実行します。
 
 ## ブログ
 

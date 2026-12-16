@@ -10,7 +10,8 @@
   "scripts": {
     "dca": "node --env-file=.env bot/dca.mjs",
     "check": "node bot/selftest.mjs",
-    "diagnose": "node --env-file-if-exists=.env bot/diagnose.mjs"
+    "diagnose": "node --env-file-if-exists=.env bot/diagnose.mjs",
+    "new-wallet": "node bot/new-wallet.mjs"
   },
   "dependencies": {
     "viem": "2.x"
