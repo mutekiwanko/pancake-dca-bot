@@ -15,6 +15,7 @@ import { createPublicClient, erc20Abi, formatUnits, getAddress, http } from 'vie
 import { bsc } from 'viem/chains';
 import { NETWORKS } from '../bot/tokens.mjs';
 import { telegramNotify } from '../alert/ema-alert.mjs';
+import { activePools } from './syrup-watch.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://mutekiwanko.github.io/pancake-dca-bot';
@@ -138,6 +139,11 @@ async function daily() {
   if (sig.length) {
     lines.push(`🟢 この24時間の買いサイン：${sig.map((x) => `${x.symbol}(${x.at.getUTCHours()}:${String(x.at.getUTCMinutes()).padStart(2, '0')})`).join('、')}`);
   }
+
+  try {
+    const pools = (await activePools()).filter((p) => p.stakingIsCake);
+    lines.push(`🍯 Syrup Pool（CAKEを預ける）: ${pools.length}件${pools.length ? `（報酬: ${pools.map((p) => p.earning).join('、')}）` : ''}`);
+  } catch { /* 取れなくても日報は出す */ }
 
   // そのまま X などに貼れる短い文
   const post = cake

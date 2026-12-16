@@ -32,13 +32,19 @@ jobs:
           ALERT_SYMBOLS: ${{ vars.ALERT_SYMBOLS }}
           ALERT_INTERVAL: ${{ vars.ALERT_INTERVAL || '15m' }}
           ALERT_SIGNALS: ${{ vars.ALERT_SIGNALS || 'GOLDEN' }}
+      - name: Watch new Syrup Pools
+        run: node report/syrup-watch.mjs
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       - name: Commit alert log
         run: |
-          if [ -n "$(git status --porcelain logs/alerts.csv)" ]; then
+          if [ -n "$(git status --porcelain logs/alerts.csv logs/syrup-pools.csv)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add logs/alerts.csv
-            git commit -m "アラート記録を追加"
+            git add logs/alerts.csv logs/syrup-pools.csv
+            git commit -m "アラート・Syrup Pool の記録を追加"
             git pull --rebase --quiet
             git push --quiet
           fi
