@@ -222,7 +222,11 @@ async function weekly() {
   let s = readFileSync(idx, 'utf8');
   const link = `- [週刊 積立日記 ${md(start)}〜${md(today)}](weekly/${date}.md)`;
   if (!s.includes(`weekly/${date}.md`)) {
-    if (!s.includes('## 週刊 積立日記')) s = s.replace('\n---\n', `\n## 週刊 積立日記\n\n---\n`);
+    if (!s.includes('## 週刊 積立日記')) {
+      // 記事一覧の末尾（「※ 個人の実験記録…」の区切り線の前）に見出しを作る
+      const footer = s.lastIndexOf('\n---\n');
+      s = `${s.slice(0, footer)}\n## 週刊 積立日記\n${s.slice(footer)}`;
+    }
     s = s.replace('## 週刊 積立日記\n', `## 週刊 積立日記\n\n${link}\n`).replace(/\n{3,}/g, '\n\n');
     writeFileSync(idx, s);
   }
