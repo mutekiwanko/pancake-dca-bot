@@ -2,7 +2,8 @@
 title: "【第0回】GitHub初心者がClaudeに聞きながら、積立BOTの「土台」を1時間で作ってみた"
 date: 2026-12-16
 tags: [PancakeSwap, GitHub, Claude, 積立, 初心者]
-status: draft
+author: 無敵わんこ
+layout: default
 ---
 
 # 【第0回】GitHub初心者がClaudeに聞きながら、積立BOTの「土台」を1時間で作ってみた
@@ -58,7 +59,7 @@ status: draft
 
 ボットより先に、まずはアカウントの守りです。乗っ取りは数分で起きるので、**事前の設定が一番の防御**だそうです。
 
-[画像：GitHubの「パスワードと認証」画面 ※メールアドレスやユーザー名は隠す]
+<!-- 画像：GitHubの「パスワードと認証」画面 ※メールアドレスやユーザー名は隠す -->
 
 やったことは次のとおりです。
 
@@ -77,7 +78,7 @@ status: draft
 
 リポジトリは、GitHub Desktop（パソコン用のアプリ）で作りました。
 
-[画像：GitHub Desktopの「Publish repository」画面]
+<!-- 画像：GitHub Desktopの「Publish repository」画面 -->
 
 ポイントは2つです。
 
@@ -100,7 +101,7 @@ status: draft
 
 ボットを動かすには、Node.js（JavaScriptを動かすためのソフト）が必要です。公式サイトからLTS版（長期サポート版）を入れました。
 
-[画像：PowerShellで npm run check が「すべて合格」になった画面 ※ユーザー名は隠す]
+<!-- 画像：PowerShellで npm run check が「すべて合格」になった画面 ※ユーザー名は隠す -->
 
 ### つまずき①：コマンドを打つ場所が違った
 
@@ -120,7 +121,7 @@ status: draft
 
 ここでClaudeは、推測で直すのではなく、**「診断ツール」を作ってくれました**。取引はせず、読み取りだけで「どのアドレスが生きているか」を調べるものです。
 
-[画像：診断ツールの結果。CAKEだけNG、ほかはOK]
+<!-- 画像：診断ツールの結果。CAKEだけNG、ほかはOK -->
 
 結果は、**CAKEだけがNGで、ほかはOK**。そこでCAKEをリストから外し、テストではBUSDを買う設定に変えました。
 
@@ -160,4 +161,4 @@ DRY RUN のため取引は送っていません。logs/trades.csv に見積も�
 
 ---
 
-*このブログのコードと取引記録は、すべてGitHubで公開予定です。*
+*このブログのコードと取引記録は、すべて [GitHub](https://github.com/mutekiwanko/pancake-dca-bot) で公開しています。*

@@ -10,7 +10,7 @@ GitHub初心者が、AI（Claude）に相談しながら、PancakeSwapで毎月5
 
 | 項目 | 状態 |
 |---|---|
-| フェーズ | 🛠 準備中（本番で少額テスト前） |
+| フェーズ | ✅ 本番で初取引済み（0.0045 BNB → 1.426 CAKE） |
 | 本番運用 | 未開始 |
 | 積立額 | 月5,000円相当（予定） |
 | 積立先 | BNB → CAKE |
@@ -71,7 +71,9 @@ npm run dca:mainnet                      # 既定は見積もりのみ。実取�
 
 ## ブログ
 
-記事は [`docs/`](docs/) にまとめていきます。
+📖 **https://mutekiwanko.github.io/pancake-dca-bot/**
+
+記事の原稿は [`docs/`](docs/) にあります。
 
 ## ライセンス
 
