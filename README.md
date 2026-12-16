@@ -72,7 +72,7 @@ npm run dca:mainnet                      # 既定は見積もりのみ。実取�
 
 ## おまけ：EMAクロスのアラート（売買はしない）
 
-CAKE / BNB / BTC / NEAR / ARB（USDT建て・15分足）で、EMA20 と EMA50 のクロスを見張って知らせるだけのツールです。価格は Binance の公開データ（APIキー不要）から取得します。**売買はしません。判断は自分で。**
+CAKE / BNB / BTC / NEAR / ARB / XRP / ZEC / LTC / ADA（USDT建て・15分足）で、EMA20 と EMA50 のクロスを見張って知らせるだけのツールです。価格は Binance の公開データ（APIキー不要）から取得します。**売買はしません。判断は自分で。**
 
 ```bash
 copy .env.alert.example .env.alert   # 設定（Discord に送る場合は Webhook URL を入れる）

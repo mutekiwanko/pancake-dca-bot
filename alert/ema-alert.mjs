@@ -20,7 +20,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ALERT_LOG = join(ROOT, 'logs', 'alerts.csv');
 const API = 'https://data-api.binance.vision/api/v3/klines';
 
-const SYMBOLS = (process.env.ALERT_SYMBOLS || 'CAKEUSDT,BNBUSDT,BTCUSDT,NEARUSDT,ARBUSDT')
+const SYMBOLS = (process.env.ALERT_SYMBOLS || 'CAKEUSDT,BNBUSDT,BTCUSDT,NEARUSDT,ARBUSDT,XRPUSDT,ZECUSDT,LTCUSDT,ADAUSDT')
   .split(',').map((s) => s.trim().toUpperCase()).filter(Boolean);
 const INTERVAL = process.env.ALERT_INTERVAL || '15m';
 const FAST = Number(process.env.ALERT_FAST || 20);
