@@ -13,8 +13,9 @@ export const NETWORKS = {
     explorer: 'https://testnet.bscscan.com',
     v2Router: '0x9Ac64Cc6e4415144C455BD8E4837Fea55603e5c3',
     tokens: {
+      // 2026-12-16 npm run diagnose で確認: ルーター・WBNB・BUSD は存在し、BNB→BUSD の見積もりが取れた。
+      // 公式資料にあった CAKE（0xFa60…0C73）はテストネット上にコントラクトがなかったため外した。
       WBNB: '0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd',
-      CAKE: '0xFa60D973f7642b748046464E165A65B7323b0C73',
       BUSD: '0xeD24FC36d5Ee211Ea25A80239Fb8C4Cfd80f12Ee',
     },
   },

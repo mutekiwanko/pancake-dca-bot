@@ -11,17 +11,18 @@ const ok = (name, fn) => {
 };
 const stops = (env) => assert.throws(() => loadConfig(env), StopError);
 
-const base = { NETWORK: 'bsc-testnet', TOKEN_IN: 'BNB', TOKEN_OUT: 'CAKE', AMOUNT_IN: '0.01', MAX_AMOUNT_IN: '0.05' };
+const base = { NETWORK: 'bsc-testnet', TOKEN_IN: 'BNB', TOKEN_OUT: 'BUSD', AMOUNT_IN: '0.01', MAX_AMOUNT_IN: '0.05' };
 
 console.log('安全装置のテスト');
 ok('既定はテストネット＋DRY RUN', () => {
-  const c = loadConfig({ TOKEN_IN: 'BNB', TOKEN_OUT: 'CAKE', AMOUNT_IN: '0.01', MAX_AMOUNT_IN: '0.05' });
+  const c = loadConfig({ TOKEN_IN: 'BNB', TOKEN_OUT: 'BUSD', AMOUNT_IN: '0.01', MAX_AMOUNT_IN: '0.05' });
   assert.equal(c.networkKey, 'bsc-testnet');
   assert.equal(c.dryRun, true);
 });
 ok('本番は CONFIRM_MAINNET=yes がないと実取引できない', () =>
   stops({ ...base, NETWORK: 'bsc', TOKEN_IN: 'USDT', TOKEN_OUT: 'BNB', DRY_RUN: 'false', PRIVATE_KEY: '0x' + '1'.repeat(64) }));
 ok('許可リストにないトークンは拒否', () => stops({ ...base, TOKEN_OUT: 'SCAMCOIN' }));
+ok('テストネットで存在しなかったCAKEは拒否', () => stops({ ...base, TOKEN_OUT: 'CAKE' }));
 ok('金額が上限を超えたら停止', () => stops({ ...base, AMOUNT_IN: '1', MAX_AMOUNT_IN: '0.05' }));
 ok('スリッページ 3% 超は拒否', () => stops({ ...base, SLIPPAGE_BPS: '500' }));
 ok('秘密鍵の形式が違えば停止', () => stops({ ...base, DRY_RUN: 'false', PRIVATE_KEY: 'abc' }));
