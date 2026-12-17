@@ -4,6 +4,8 @@ date: 2026-12-16
 tags: [PancakeSwap, GitHub, Claude, 積立, 初心者]
 author: 無敵わんこ
 layout: default
+category: 連載
+description: "GitHub 初心者が Claude に聞きながら、リポジトリ作成・二段階認証・秘密情報の漏れ対策まで、積立ボットの「土台」を作った記録です。"
 ---
 
 # 【第0回】GitHub初心者がClaudeに聞きながら、積立BOTの「土台」を1時間で作ってみた

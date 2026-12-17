@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'ja' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐶</text></svg>">
+  <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+</head>
+<body>
+{%- assign is_article = false -%}
+{%- if page.url contains '/posts/' or page.url contains '/weekly/' -%}{%- assign is_article = true -%}{%- endif -%}
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <span class="brand-logo">🐶</span>
+      <span class="brand-text"><strong>{{ site.title }}</strong><small>by 無敵わんこ</small></span>
+    </a>
+    <nav class="nav">
+      <a href="{{ '/' | relative_url }}">ホーム</a>
+      <a href="{{ '/posts/004-what-is-pancake.html' | relative_url }}">はじめての方へ</a>
+      <a href="{{ '/#posts' | relative_url }}">記事一覧</a>
+      <a href="https://github.com/mutekiwanko/pancake-dca-bot">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+{% if is_article %}
+  {%- assign chars = content | strip_html | strip_newlines | size -%}
+  {%- assign minutes = chars | divided_by: 600 | plus: 1 -%}
+  <div class="article-hero">
+    <div class="wrap">
+      <div class="crumb"><a href="{{ '/' | relative_url }}">ホーム</a> › {{ page.category | default: '記事' }}</div>
+      <h1 class="article-title">{{ page.title }}</h1>
+      <div class="article-meta">
+        {% if page.date %}<time datetime="{{ page.date | date_to_xmlschema }}">📅 {{ page.date | date: '%Y年%-m月%-d日' }}</time>{% endif %}
+        <span>⏱ 約{{ minutes }}分で読めます</span>
+        <span>✍️ 無敵わんこ</span>
+      </div>
+      {% if page.tags %}<div class="tags">{% for t in page.tags %}<span class="tag">#{{ t }}</span>{% endfor %}</div>{% endif %}
+    </div>
+  </div>
+
+  <div class="wrap article-layout" id="article-layout">
+    <article class="post-body" id="post-body">
+      {{ content }}
+
+      {%- assign series = site.pages | where_exp: "p", "p.url contains '/posts/'" | sort: "path" -%}
+      {%- assign idx = -1 -%}
+      {%- for p in series -%}{%- if p.url == page.url -%}{%- assign idx = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+      {% if idx >= 0 %}
+      <nav class="pager">
+        {%- if idx > 0 -%}{%- assign pi = idx | minus: 1 -%}{%- assign prev = series[pi] -%}
+          <a class="pager-prev" href="{{ prev.url | relative_url }}"><small>← 前の記事</small>{{ prev.title }}</a>
+        {%- else -%}<span></span>{%- endif -%}
+        {%- assign ni = idx | plus: 1 -%}{%- assign next = series[ni] -%}
+        {%- if next -%}
+          <a class="pager-next" href="{{ next.url | relative_url }}"><small>次の記事 →</small>{{ next.title }}</a>
+        {%- endif -%}
+      </nav>
+      {% endif %}
+    </article>
+    <aside class="toc" id="toc" hidden></aside>
+  </div>
+{% else %}
+  <main class="wrap page-body">
+    {{ content }}
+  </main>
+{% endif %}
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="profile">
+      <div class="profile-icon">🐶</div>
+      <div>
+        <strong>無敵わんこ</strong>
+        <p>GitHub 初心者のニート。AI（Claude）に聞きながら、毎月5,000円の暗号資産積立ボットを作って、記録をぜんぶ公開しています。</p>
+        <p class="profile-links">
+          <a href="https://x.com/super_neet_30">X @super_neet_30</a>
+          <a href="https://note.com/superwanko">Note</a>
+          <a href="https://github.com/mutekiwanko/pancake-dca-bot">GitHub</a>
+        </p>
+      </div>
+    </div>
+    <p class="disclaimer">※このサイトは個人の実験記録で、投資の勧誘や助言ではありません。暗号資産は価格が大きく動き、元本を失うことがあります。</p>
+    <p class="copyright">© 2026 無敵わんこ</p>
+  </div>
+</footer>
+
+{% if is_article %}<script src="{{ '/assets/js/toc.js' | relative_url }}" defer></script>{% endif %}
+</body>
+</html>

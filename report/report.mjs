@@ -198,7 +198,7 @@ async function weekly() {
   const bnb = d7.BNBUSDT;
 
   const md2 = [];
-  md2.push('---', `title: "週刊 積立日記 ${md(start)}〜${md(today)}"`, `date: ${date}`, 'author: 無敵わんこ', 'layout: default', '---', '');
+  md2.push('---', `title: "週刊 積立日記 ${md(start)}〜${md(today)}"`, `date: ${date}`, 'author: 無敵わんこ', 'layout: default', 'category: 週報', `description: "${md(start)}〜${md(today)}のCAKE・BNBの値動き、積立、LPの成績をまとめた週報です。"`, '---', '');
   md2.push(`# 週刊 積立日記 ${md(start)}〜${md(today)}`, '');
   md2.push('> ※個人の実験記録です。投資の勧誘や助言ではありません。', '');
   md2.push('## 今週のCAKEとBNB', '');
@@ -252,19 +252,7 @@ async function weekly() {
   }
   writeFileSync(join(dir, `${date}.md`), body);
 
-  // 記事一覧にリンクを追加
-  const idx = join(ROOT, 'docs', 'index.md');
-  let s = readFileSync(idx, 'utf8');
-  const link = `- [週刊 積立日記 ${md(start)}〜${md(today)}](weekly/${date}.md)`;
-  if (!s.includes(`weekly/${date}.md`)) {
-    if (!s.includes('## 週刊 積立日記')) {
-      // 記事一覧の末尾（「※ 個人の実験記録…」の区切り線の前）に見出しを作る
-      const footer = s.lastIndexOf('\n---\n');
-      s = `${s.slice(0, footer)}\n## 週刊 積立日記\n${s.slice(footer)}`;
-    }
-    s = s.replace('## 週刊 積立日記\n', `## 週刊 積立日記\n\n${link}\n`).replace(/\n{3,}/g, '\n\n');
-    writeFileSync(idx, s);
-  }
+  // 記事一覧（トップページ）は docs/weekly/ の中身から自動で作られるので、index.md は書き換えない
   console.log(`docs/weekly/${date}.md を作成しました`);
   await telegramNotify(`📝 週報の下書きができました（${md(start)}〜${md(today)}）\n「ひとこと」を書き足して公開しましょう。\n${SITE}/weekly/${date}.html`);
 }
