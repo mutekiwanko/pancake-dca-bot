@@ -1,5 +1,5 @@
 ---
-title: "【番外編】GitHub初心者が、GitHub Pagesで0円ブログを作ってGoogleに登録するまで"
+title: "【GitHub】初心者が、GitHub Pagesで0円ブログを作ってGoogleに登録するまで"
 date: 2026-12-17
 author: 無敵わんこ
 layout: default
@@ -9,7 +9,7 @@ category: 番外編
 image: /assets/img/eyecatch/005.jpg
 ---
 
-# 【番外編】GitHub初心者が、GitHub Pagesで0円ブログを作ってGoogleに登録するまで
+# 【GitHub】初心者が、GitHub Pagesで0円ブログを作ってGoogleに登録するまで
 
 ## はじめに
 

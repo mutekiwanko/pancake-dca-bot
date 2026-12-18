@@ -198,8 +198,8 @@ async function weekly() {
   const bnb = d7.BNBUSDT;
 
   const md2 = [];
-  md2.push('---', `title: "週刊 積立日記 ${md(start)}〜${md(today)}"`, `date: ${date}`, 'author: 無敵わんこ', 'layout: default', 'category: 週報', `description: "${md(start)}〜${md(today)}のCAKE・BNBの値動き、積立、LPの成績をまとめた週報です。"`, '---', '');
-  md2.push(`# 週刊 積立日記 ${md(start)}〜${md(today)}`, '');
+  md2.push('---', `title: "【仮想通貨】週刊 積立日記 ${md(start)}〜${md(today)}"`, `date: ${date}`, 'author: 無敵わんこ', 'layout: default', 'category: 週報', `description: "${md(start)}〜${md(today)}のCAKE・BNBの値動き、積立、LPの成績をまとめた週報です。"`, '---', '');
+  md2.push(`# 【仮想通貨】週刊 積立日記 ${md(start)}〜${md(today)}`, '');
   md2.push('> ※個人の実験記録です。投資の勧誘や助言ではありません。', '');
   md2.push('## 今週のCAKEとBNB', '');
   md2.push('| 銘柄 | 価格（ドル） | 円換算 | 7日間の変化 |', '|---|---|---|---|');

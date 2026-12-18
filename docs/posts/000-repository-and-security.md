@@ -1,5 +1,5 @@
 ---
-title: "【第0回】GitHub初心者がClaudeに聞きながら、積立BOTの「土台」を1時間で作ってみた"
+title: "【GitHub】第0回 GitHub初心者がClaudeに聞きながら、積立BOTの「土台」を1時間で作ってみた"
 date: 2026-12-16
 tags: [PancakeSwap, GitHub, Claude, 積立, 初心者]
 author: 無敵わんこ
@@ -9,7 +9,7 @@ description: "GitHub 初心者が Claude に聞きながら、リポジトリ作
 image: /assets/img/eyecatch/000.jpg
 ---
 
-# 【第0回】GitHub初心者がClaudeに聞きながら、積立BOTの「土台」を1時間で作ってみた
+# 【GitHub】第0回 GitHub初心者がClaudeに聞きながら、積立BOTの「土台」を1時間で作ってみた
 
 > ※この連載は個人の実験記録です。投資の勧誘や助言ではありません。暗号資産は価格が大きく動き、元本を失うことがあります。
 
