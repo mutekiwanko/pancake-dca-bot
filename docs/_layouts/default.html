@@ -44,6 +44,7 @@
 
   <div class="wrap article-layout" id="article-layout">
     <article class="post-body" id="post-body">
+      {% if page.image %}<img class="eyecatch" src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}" width="1200" height="630">{% endif %}
       {{ content }}
 
       {%- assign series = site.pages | where_exp: "p", "p.url contains '/posts/'" | sort: "path" -%}

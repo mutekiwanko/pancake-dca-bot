@@ -6,6 +6,7 @@ layout: default
 tags: [PancakeSwap, Pancake, 流動性提供, LP, インパーマネントロス, Syrup Pool, CAKE, 積立]
 category: 連載
 description: "約650円で CAKE-BNB の流動性提供（LP）を始めました。手数料のもらい方、インパーマネントロス、Syrup Pool の今もまとめます。"
+image: /assets/img/eyecatch/003.jpg
 ---
 
 # 【第3回】PancakeSwapでしかできないことを始めよう。まずは650円で「流動性提供（LP）」をやってみた

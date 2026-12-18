@@ -6,6 +6,7 @@ author: 無敵わんこ
 layout: default
 category: 連載
 description: "テストネットのフォーセットが使えず、本番で約300円分の BNB を CAKE に交換。出金からボットでのスワップ、BscScan での確認までの記録です。"
+image: /assets/img/eyecatch/001.jpg
 ---
 
 # 【第1回】テストネットの壁に阻まれたので、本番で300円分のCAKEを買ってみた

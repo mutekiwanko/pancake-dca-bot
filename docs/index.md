@@ -26,10 +26,13 @@ title: ホーム
 <div class="cards">
 {%- for p in series %}
   <a class="card" href="{{ p.url | relative_url }}">
+    {% if p.image %}<img class="card-img" src="{{ p.image | relative_url }}" alt="" loading="lazy" width="1200" height="630">{% endif %}
+    <div class="card-inner">
     <span class="badge">{{ p.category }}</span>
     <h3>{{ p.title }}</h3>
     <p>{{ p.description | truncate: 80 }}</p>
     <div class="card-meta"><span>📅 {{ p.date | date: '%Y/%-m/%-d' }}</span>{% for t in p.tags limit: 3 %}<span>#{{ t }}</span>{% endfor %}</div>
+    </div>
   </a>
 {%- endfor %}
 </div>
@@ -38,10 +41,13 @@ title: ホーム
 <div class="cards">
 {%- for p in extras %}
   <a class="card" href="{{ p.url | relative_url }}">
+    {% if p.image %}<img class="card-img" src="{{ p.image | relative_url }}" alt="" loading="lazy" width="1200" height="630">{% endif %}
+    <div class="card-inner">
     <span class="badge">{{ p.category }}</span>
     <h3>{{ p.title }}</h3>
     <p>{{ p.description | truncate: 80 }}</p>
     <div class="card-meta"><span>📅 {{ p.date | date: '%Y/%-m/%-d' }}</span>{% for t in p.tags limit: 3 %}<span>#{{ t }}</span>{% endfor %}</div>
+    </div>
   </a>
 {%- endfor %}
 </div>
@@ -51,10 +57,13 @@ title: ホーム
 <div class="cards">
 {%- for p in weeklies %}
   <a class="card" href="{{ p.url | relative_url }}">
+    {% if p.image %}<img class="card-img" src="{{ p.image | relative_url }}" alt="" loading="lazy" width="1200" height="630">{% endif %}
+    <div class="card-inner">
     <span class="badge">週報</span>
     <h3>{{ p.title }}</h3>
     <p>{{ p.description | default: 'その週の価格の動き、積立、LP の成績をまとめた週報です。' | truncate: 80 }}</p>
     <div class="card-meta"><span>📅 {{ p.date | date: '%Y/%-m/%-d' }}</span></div>
+    </div>
   </a>
 {%- endfor %}
 </div>

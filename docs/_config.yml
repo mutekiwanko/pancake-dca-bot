@@ -8,3 +8,18 @@ baseurl: /pancake-dca-bot
 plugins:
   - jekyll-sitemap
   - jekyll-seo-tag
+
+# X（旧Twitter）でリンクを貼ったときに、大きな画像付きで表示する
+twitter:
+  username: super_neet_30
+  card: summary_large_image
+# 画像がない記事やページは、この画像を使う
+defaults:
+  - scope:
+      path: "weekly"
+    values:
+      image: /assets/img/eyecatch/weekly.jpg
+  - scope:
+      path: ""
+    values:
+      image: /assets/img/eyecatch/home.jpg

@@ -6,6 +6,7 @@ layout: default
 description: "GitHub Pages と Jekyll で、サーバー代0円のブログを作りました。docs フォルダで公開する方法、Google Search Console への登録、トップページと robots.txt の置き方、つまずいたところまで、手順をまとめます。"
 tags: [GitHub Pages, Jekyll, Search Console, ブログ, 初心者]
 category: 番外編
+image: /assets/img/eyecatch/005.jpg
 ---
 
 # 【番外編】GitHub初心者が、GitHub Pagesで0円ブログを作ってGoogleに登録するまで

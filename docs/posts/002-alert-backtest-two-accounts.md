@@ -6,6 +6,7 @@ layout: default
 tags: [PancakeSwap, Binance Japan, EMA, バックテスト, Telegram, GitHub Actions, 積立]
 category: 連載
 description: "EMA の売買サインを3つの期間でバックテストしたら「ほぼ持ちっぱなし」が勝った話。Telegram への買いサイン通知と、口座を2つ持つ方針もまとめます。"
+image: /assets/img/eyecatch/002.jpg
 ---
 
 # 【第2回】売買サインを3つの期間で検証したら「ほぼ持ちっぱなし」になった。そして口座を2つ持つことにした

@@ -6,6 +6,7 @@ layout: default
 description: "PancakeSwapは2026年11月に「Pancake」へ名前が変わりました。何が変わったのか、何ができるのか、日本から使うときに気をつけたいことを、実際に使っている初心者の目線でまとめます。"
 tags: [Pancake, PancakeSwap, DEX, DeFi, CAKE, BNB Chain, 初心者]
 category: 入門ガイド
+image: /assets/img/eyecatch/004.jpg
 ---
 
 # Pancake（旧PancakeSwap）とは？名前変更・できること・日本から使うときの注意点を初心者向けに解説【2026年12月】

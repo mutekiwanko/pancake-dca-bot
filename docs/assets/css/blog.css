@@ -53,12 +53,18 @@ img { max-width: 100%; height: auto; }
 .stat span { font-size: 13px; color: var(--sub); }
 .section-title { font-size: 22px; margin: 40px 0 16px; padding-left: 12px; border-left: 5px solid var(--accent); line-height: 1.4; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
-.card { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; text-decoration: none; color: var(--ink); transition: transform .15s, box-shadow .15s; }
+.card { display: flex; flex-direction: column; overflow: hidden; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 0; text-decoration: none; color: var(--ink); transition: transform .15s, box-shadow .15s; }
 .card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.07); color: var(--ink); }
 .card .badge { align-self: flex-start; font-size: 12px; font-weight: 700; color: #8a5a10; background: var(--accent-soft); border-radius: 999px; padding: 1px 10px; }
 .card h3 { font-size: 17px; line-height: 1.55; margin: 10px 0 8px; }
 .card p { font-size: 14px; color: var(--sub); margin: 0 0 12px; line-height: 1.7; flex: 1; }
 .card-meta { font-size: 12px; color: var(--sub); display: flex; flex-wrap: wrap; gap: 6px 10px; }
+
+/* 画像 */
+.card-img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border-bottom: 1px solid var(--line); }
+.card-inner { display: flex; flex-direction: column; flex: 1; padding: 16px 20px 18px; }
+.post-body img.eyecatch { width: 100%; margin: 0 0 32px; border-radius: 12px; box-shadow: none; }
+.post-body > img.eyecatch + h1 { display: none; }
 
 /* 記事ページ */
 .article-hero { background: linear-gradient(135deg, #fff6e6 0%, #e9f5f2 100%); border-bottom: 1px solid var(--line); padding: 36px 0 28px; }
