@@ -43,7 +43,9 @@ image: /assets/img/eyecatch/002.jpg
 
 という形にしました。費用は0円。パソコンの電源も要りません。
 
-<!-- 画像：Telegramに届いた通知（チャットIDなどは写さない） -->
+![Telegramに届いた買いサインの通知（XRPとLTC）]({{ "/assets/img/posts/002-telegram-buy-signal.jpg" | relative_url }})
+
+*実際にスマホに届いた通知。15分足が確定するたびにチェックしています。*
 
 見張っているのは9銘柄です（CAKE、BNB、BTC、NEAR、ARB、XRP、ZEC、LTC、ADA）。直近10日分のデータで数えると、**9銘柄合わせて1日に約20回**クロスが出る計算でした。
 
