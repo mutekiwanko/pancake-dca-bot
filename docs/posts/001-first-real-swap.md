@@ -4,9 +4,13 @@ date: 2026-12-16
 tags: [PancakeSwap, CAKE, BNB, Binance Japan, 積立, 初心者]
 author: 無敵わんこ
 layout: default
-category: 連載
+category: 積立日記
 description: "テストネットのフォーセットが使えず、本番で約300円分の BNB を CAKE に交換。出金からボットでのスワップ、BscScan での確認までの記録です。"
 image: /assets/img/eyecatch/001.jpg
+learn:
+  - "テストネット（練習用の環境）の「蛇口」が使えなかった理由"
+  - "国内の取引所から自分のウォレットへ BNB を送る流れ"
+  - "ボットで約300円分の CAKE を買って、BscScan で確かめる方法"
 ---
 
 # 【仮想通貨】第1回 テストネットの壁に阻まれたので、本番で300円分のCAKEを買ってみた

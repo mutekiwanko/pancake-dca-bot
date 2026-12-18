@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% seo %}
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐶</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Zen+Maru+Gothic:wght@700&display=swap">
   <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
@@ -18,10 +21,11 @@
       <span class="brand-text"><strong>{{ site.title }}</strong><small>by 無敵わんこ</small></span>
     </a>
     <nav class="nav">
-      <a href="{{ '/' | relative_url }}">ホーム</a>
-      <a href="{{ '/posts/004-what-is-pancake.html' | relative_url }}">はじめての方へ</a>
-      <a href="{{ '/#posts' | relative_url }}">記事一覧</a>
-      <a href="https://github.com/mutekiwanko/pancake-dca-bot">GitHub</a>
+      <a href="{{ '/' | relative_url }}#start">はじめての方へ</a>
+      <a href="{{ '/' | relative_url }}#cat-積立日記">積立日記</a>
+      <a href="{{ '/' | relative_url }}#cat-DeFi実験">DeFi実験</a>
+      <a href="{{ '/' | relative_url }}#cat-入門">入門</a>
+      <a href="{{ '/' | relative_url }}#profile">プロフィール</a>
     </nav>
   </div>
 </header>
@@ -31,7 +35,7 @@
   {%- assign minutes = chars | divided_by: 600 | plus: 1 -%}
   <div class="article-hero">
     <div class="wrap">
-      <div class="crumb"><a href="{{ '/' | relative_url }}">ホーム</a> › {{ page.category | default: '記事' }}</div>
+      <div class="crumb"><a href="{{ '/' | relative_url }}">ホーム</a> › <a href="{{ '/' | relative_url }}#cat-{{ page.category }}">{{ page.category | default: '記事' }}</a></div>
       <h1 class="article-title">{{ page.title }}</h1>
       <div class="article-meta">
         {% if page.date %}<time datetime="{{ page.date | date_to_xmlschema }}">📅 {{ page.date | date: '%Y年%-m月%-d日' }}</time>{% endif %}
@@ -45,6 +49,7 @@
   <div class="wrap article-layout" id="article-layout">
     <article class="post-body" id="post-body">
       {% if page.image %}<img class="eyecatch" src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}" width="1200" height="630">{% endif %}
+      {% if page.learn %}<div class="learn"><div class="learn-title">この記事でわかること</div><ul>{% for l in page.learn %}<li>{{ l }}</li>{% endfor %}</ul></div>{% endif %}
       {{ content }}
 
       {%- assign series = site.pages | where_exp: "p", "p.url contains '/posts/'" | sort: "path" -%}

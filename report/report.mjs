@@ -103,6 +103,23 @@ function liveTrades() {
     .filter((r) => r.mode === 'live' && r.network === 'bsc' && r.note !== 'REVERTED');
 }
 
+// ブログのトップに出す「今の積立状況」（docs/_data/status.json）
+export function writeStatus(extra = {}) {
+  const trades = liveTrades();
+  const status = {
+    updated_jst: ymd(new Date()),
+    buys: trades.length,
+    bnb_in: Number(trades.reduce((a, r) => a + Number(r.amount_in), 0).toFixed(4)),
+    cake_out: Number(trades.reduce((a, r) => a + Number(r.actual_out || 0), 0).toFixed(4)),
+    first_buy: trades[0]?.timestamp_utc?.slice(0, 10) ?? null,
+    ...extra,
+  };
+  const dir = join(ROOT, 'docs', '_data');
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'status.json'), JSON.stringify(status, null, 2) + '\n');
+  return status;
+}
+
 // 期間内に通知した買いサイン（logs/alerts.csv）
 function signalsSince(sinceMs) {
   const p = join(ROOT, 'logs', 'alerts.csv');
@@ -181,6 +198,7 @@ async function daily() {
   const csv = join(ROOT, 'logs', 'daily.csv');
   if (!existsSync(csv)) writeFileSync(csv, 'date_jst,cake_usd,bnb_usd,usdjpy,wallet_cake,wallet_bnb,value_jpy\n');
   appendFileSync(csv, [ymd(today), cake?.price ?? '', bnb?.price ?? '', fx ?? '', bal ? bal.cake + bal.lpCake : '', bal ? bal.bnb + bal.lpBnb : '', valueJpy !== null ? Math.round(valueJpy) : ''].join(',') + '\n');
+  writeStatus({ cake_usd: cake?.price ?? null });
   await telegramNotify(text);
 }
 
@@ -198,7 +216,7 @@ async function weekly() {
   const bnb = d7.BNBUSDT;
 
   const md2 = [];
-  md2.push('---', `title: "【仮想通貨】週刊 積立日記 ${md(start)}〜${md(today)}"`, `date: ${date}`, 'author: 無敵わんこ', 'layout: default', 'category: 週報', `description: "${md(start)}〜${md(today)}のCAKE・BNBの値動き、積立、LPの成績をまとめた週報です。"`, '---', '');
+  md2.push('---', `title: "【仮想通貨】週刊 積立日記 ${md(start)}〜${md(today)}"`, `date: ${date}`, 'author: 無敵わんこ', 'layout: default', 'category: 積立日記', `description: "${md(start)}〜${md(today)}のCAKE・BNBの値動き、積立、LPの成績をまとめた週報です。"`, '---', '');
   md2.push(`# 【仮想通貨】週刊 積立日記 ${md(start)}〜${md(today)}`, '');
   md2.push('> ※個人の実験記録です。投資の勧誘や助言ではありません。', '');
   md2.push('## 今週のCAKEとBNB', '');

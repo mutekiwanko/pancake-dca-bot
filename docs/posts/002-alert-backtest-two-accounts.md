@@ -4,9 +4,13 @@ date: 2026-12-16
 author: 無敵わんこ
 layout: default
 tags: [PancakeSwap, Binance Japan, EMA, バックテスト, Telegram, GitHub Actions, 積立]
-category: 連載
+category: 積立日記
 description: "EMA の売買サインを3つの期間でバックテストしたら「ほぼ持ちっぱなし」が勝った話。Telegram への買いサイン通知と、口座を2つ持つ方針もまとめます。"
 image: /assets/img/eyecatch/002.jpg
+learn:
+  - "EMA（移動平均）の売買サインを、3つの期間で試した結果"
+  - "月5,000円の積立なら「ほぼ持ちっぱなし」が合っていた理由"
+  - "買いサインだけをスマホに通知する仕組みと、口座を2つ持つ方針"
 ---
 
 # 【仮想通貨】第2回 売買サインを3つの期間で検証したら「ほぼ持ちっぱなし」になった。そして口座を2つ持つことにした

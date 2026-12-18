@@ -4,9 +4,13 @@ date: 2026-12-16
 author: 無敵わんこ
 layout: default
 tags: [PancakeSwap, Pancake, 流動性提供, LP, インパーマネントロス, Syrup Pool, CAKE, 積立]
-category: 連載
+category: DeFi実験
 description: "約650円で CAKE-BNB の流動性提供（LP）を始めました。手数料のもらい方、インパーマネントロス、Syrup Pool の今もまとめます。"
 image: /assets/img/eyecatch/003.jpg
+learn:
+  - "流動性提供（LP）のしくみと、手数料のもらい方"
+  - "約650円で CAKE と BNB をプールに預けた手順"
+  - "値動きで目減りする「インパーマネントロス」の考え方"
 ---
 
 # 【仮想通貨】第3回 PancakeSwapでしかできないことを始めよう。まずは650円で「流動性提供（LP）」をやってみた
@@ -85,6 +89,7 @@ PancakeSwap には「CAKE と BNB を交換したい人」のための**プー�
 LP の成績は、
 
 > **手数料でもらった分 − インパーマネントロス**
+{: .box-point}
 
 で決まります。この綱引きを、毎週記録していきます。
 

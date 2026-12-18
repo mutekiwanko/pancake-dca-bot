@@ -5,8 +5,12 @@ author: 無敵わんこ
 layout: default
 description: "GitHub Pages と Jekyll で、サーバー代0円のブログを作りました。docs フォルダで公開する方法、Google Search Console への登録、トップページと robots.txt の置き方、つまずいたところまで、手順をまとめます。"
 tags: [GitHub Pages, Jekyll, Search Console, ブログ, 初心者]
-category: 番外編
+category: ツール・AI
 image: /assets/img/eyecatch/005.jpg
+learn:
+  - "GitHub Pages で0円のブログを公開する手順"
+  - "Google Search Console に登録して、検索に載せる方法"
+  - "トップページと robots.txt の置き方"
 ---
 
 # 【GitHub】初心者が、GitHub Pagesで0円ブログを作ってGoogleに登録するまで
@@ -119,7 +123,8 @@ GitHub のリポジトリ画面で、次のように設定します。
 1〜2分待つと、`https://ユーザー名.github.io/リポジトリ名/` でブログが見られるようになります。
 あとは記事を書いて GitHub Desktop で Commit → Push するだけで、毎回自動で更新されます。
 
-> ⚠ **注意**：リポジトリは Public（公開）なので、ブログ以外のファイルも全部見えます。秘密鍵や API キーなどの「合言葉」が入ったファイルは、`.gitignore` で絶対にアップロードされないようにしておきましょう。このリポジトリでは、さらに gitleaks という道具で、Push のたびに秘密情報が混ざっていないか自動でチェックしています（→ [第0回](000-repository-and-security.md)）。
+> リポジトリは Public（公開）なので、ブログ以外のファイルも全部見えます。秘密鍵や API キーなどの「合言葉」が入ったファイルは、`.gitignore` で絶対にアップロードされないようにしておきましょう。このリポジトリでは、さらに gitleaks という道具で、Push のたびに秘密情報が混ざっていないか自動でチェックしています（→ [第0回](000-repository-and-security.md)）。
+{: .box-warn}
 
 ## Google に登録する（Search Console）
 
