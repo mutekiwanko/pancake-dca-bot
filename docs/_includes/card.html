@@ -1,4 +1,4 @@
-{%- comment -%}記事カード。使い方：{% include card.html p=ページ %}{%- endcomment -%}
+{%- comment -%}記事カード。使い方：include card.html に p=ページ を渡す{%- endcomment -%}
 {%- assign p = include.p -%}
 <a class="card" href="{{ p.url | relative_url }}">
   {% if p.image %}<img class="card-img" src="{{ p.image | relative_url }}" alt="" loading="lazy" width="1200" height="630">{% endif %}

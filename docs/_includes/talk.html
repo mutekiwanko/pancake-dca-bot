@@ -1,5 +1,5 @@
 {%- comment -%}
-吹き出し。使い方：{% include talk.html who="pan" text="こんにちは" %}
+吹き出し。使い方：include talk.html に who="pan" と text="こんにちは" を渡す
 who="pan" … 案内役のパンケ先生（左）／ who="me" … 無敵わんこ（右）
 {%- endcomment -%}
 {%- if include.who == "me" -%}{%- assign icon = "🐶" -%}{%- assign name = "わんこ" -%}{%- else -%}{%- assign icon = "🥞" -%}{%- assign name = "パンケ先生" -%}{%- endif -%}
