@@ -61,7 +61,7 @@ h1{{font-size:{px}px;line-height:1.3;font-weight:900;margin:30px 0 0;letter-spac
     with tempfile.TemporaryDirectory() as tmp:
         src = pathlib.Path(tmp) / 'p.html'; src.write_text(page, encoding='utf-8')
         png = pathlib.Path(tmp) / 'p.png'
-        subprocess.run(['google-chrome', '--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars',
+        subprocess.run(['google-chrome', '--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--virtual-time-budget=6000',
                         f'--window-size={W},{H}', f'--screenshot={png}', src.as_uri()],
                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         Image.open(png).convert('RGB').save(out, quality=90, optimize=True, progressive=True)
