@@ -3,4 +3,6 @@
 who="pan" … 案内役のパンケ先生（左）／ who="me" … 無敵わんこ（右）
 {%- endcomment -%}
 {%- if include.who == "me" -%}{%- assign icon = "🐶" -%}{%- assign name = "わんこ" -%}{%- else -%}{%- assign icon = "🥞" -%}{%- assign name = "パンケ先生" -%}{%- endif -%}
-<div class="talk talk-{{ include.who | default: 'pan' }}"><div class="talk-icon"><span>{{ icon }}</span>{{ name }}</div><div class="talk-text">{{ include.text }}</div></div>
+{%- if include.who == "me" -%}{%- assign img = "/assets/img/chara/wanko.png" -%}{%- else -%}{%- assign img = "/assets/img/chara/panke.png" -%}{%- endif -%}
+{%- assign found = site.static_files | where: "path", img -%}
+<div class="talk talk-{{ include.who | default: 'pan' }}"><div class="talk-icon"><span>{% if found.size > 0 %}<img src="{{ img | relative_url }}" alt="">{% else %}{{ icon }}{% endif %}</span>{{ name }}</div><div class="talk-text">{{ include.text }}</div></div>

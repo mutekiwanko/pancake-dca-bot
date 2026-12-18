@@ -136,8 +136,9 @@ h1, h2, h3 { font-family: var(--round); letter-spacing: .04em; }
 
 /* 吹き出し */
 .talk { display: flex; gap: 12px; align-items: flex-start; margin: 1.4em 0; }
-.talk-icon { flex: none; width: 64px; text-align: center; font-size: 11px; color: var(--sub); line-height: 1.4; }
+.talk-icon { flex: none; width: 64px; text-align: center; font-size: 11px; color: var(--sub); line-height: 1.4; white-space: nowrap; }
 .talk-icon span { display: flex; width: 56px; height: 56px; margin: 0 auto 2px; border-radius: 50%; align-items: center; justify-content: center; font-size: 30px; border: 2px solid var(--line); background: var(--paper); }
+.talk-icon span img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; margin: 0; border: 0; }
 .talk-pan .talk-icon span { background: #fff4e3; border-color: #f6d9a8; }
 .talk-me .talk-icon span { background: var(--main-soft); border-color: #d9cdf8; }
 .talk-text { position: relative; background: #fff4e3; border-radius: 14px; padding: 12px 16px; font-size: 16px; line-height: 1.8; max-width: 560px; }
@@ -214,7 +215,7 @@ h1, h2, h3 { font-family: var(--round); letter-spacing: .04em; }
   .post-body { padding: 22px 16px; border-radius: 14px; }
   .post-body p, .post-body li { font-size: 16px; }
   .post-body h2 { font-size: 19px; }
-  .talk-icon { width: 52px; }
+  .talk-icon { width: 56px; font-size: 10px; }
   .talk-icon span { width: 46px; height: 46px; font-size: 24px; }
   .talk-text { font-size: 15px; }
   .article-layout { padding-top: 16px; }

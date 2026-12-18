@@ -1,6 +1,7 @@
 # アイキャッチ画像の自動変換:
 # ChatGPT などで作った PNG を docs/assets/img/eyecatch/<記事番号>.png として Push すると、
 # 横1200pxの軽い JPG（<記事番号>.jpg）に変換して置き換える。記事側の設定は変えなくてよい。
+# docs/assets/img/chara/ のキャラクターのアイコン（PNG）は、256px に縮める。
 # 外部サービスもキーも使わない（GitHub の中だけで完結する）。
 name: eyecatch
 
@@ -11,6 +12,7 @@ on:
       - 'docs/assets/img/eyecatch/*.png'
       - 'docs/assets/img/eyecatch/*.PNG'
       - 'docs/assets/img/eyecatch/*.webp'
+      - 'docs/assets/img/chara/*.png'
   workflow_dispatch:
 
 permissions:
@@ -30,12 +32,13 @@ jobs:
         run: |
           python3 -m pip install --quiet --user pillow
           python3 design/eyecatch/convert.py docs/assets/img/eyecatch
+          if [ -d docs/assets/img/chara ]; then python3 design/eyecatch/convert.py --icon docs/assets/img/chara; fi
       - name: Commit
         run: |
-          if [ -n "$(git status --porcelain docs/assets/img/eyecatch)" ]; then
+          if [ -n "$(git status --porcelain docs/assets/img)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -A docs/assets/img/eyecatch
+            git add -A docs/assets/img
             git commit -m "アイキャッチ画像をJPGに変換"
             git pull --rebase --quiet
             git push --quiet

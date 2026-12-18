@@ -2,6 +2,7 @@
 """フォルダ内の PNG / WebP を、横1200pxの JPG に変換して置き換える（GitHub Actions の eyecatch.yml から使う）。
 
 使い方: python3 design/eyecatch/convert.py docs/assets/img/eyecatch
+        python3 design/eyecatch/convert.py --icon docs/assets/img/chara   （キャラクターのアイコン：256px の PNG のまま縮める）
 - 001.png → 001.jpg（同じ名前の JPG があれば上書き）、元の PNG は消す
 - 縦横の比率はそのまま（文字が切れないように、切り抜きはしない）
 - 画像に入っている撮影情報などのメタデータは消える
@@ -11,7 +12,19 @@ from PIL import Image
 
 MAX_W = 1200
 
+def icons(folder):
+    for src in sorted(folder.glob('*.png')):
+        im = Image.open(src)
+        if im.width <= 256:
+            continue
+        im = im.convert('RGBA')
+        im.thumbnail((256, 256), Image.LANCZOS)
+        im.save(src)
+        print(f'{src.name} → 256px（{im.width}x{im.height}）')
+
 def main():
+    if sys.argv[1] == '--icon':
+        return icons(pathlib.Path(sys.argv[2]))
     folder = pathlib.Path(sys.argv[1])
     for src in sorted(folder.iterdir()):
         if src.suffix.lower() not in ('.png', '.webp'):
