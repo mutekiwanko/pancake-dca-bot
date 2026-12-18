@@ -22,6 +22,7 @@ ARTICLES = {
     '004': ('入門ガイド', 'Pancake<br>（旧PancakeSwap）<br>とは？', 'pancake'),
     '005': ('番外編', 'GitHub Pagesで<br>0円ブログを<br>作ってみた', 'browser'),
     'home': ('毎月5,000円 × 自作ボット', 'Claudeと作る<br>PancakeSwap<br>積立BOT実験記', 'hero'),
+    'note02': ('note', 'PCを閉じても<br>24時間はたらく<br>0円の見張り番', 'phone'),
     'weekly': ('週刊 積立日記', '今週の<br>積立とLPの成績', 'calendar'),
 }
 
@@ -141,6 +142,21 @@ MOTIFS = {
 ''',
 }
 
+MOTIFS['phone'] = '''
+<rect x="120" y="170" width="200" height="330" rx="30" fill="#280d5f"/>
+<rect x="134" y="200" width="172" height="270" rx="14" fill="#faf9fd"/>
+<rect x="190" y="182" width="60" height="8" rx="4" fill="#4b2f8a"/>
+<rect x="146" y="222" width="148" height="56" rx="12" fill="#ffffff" stroke="#7645d9" stroke-width="3"/>
+<circle cx="168" cy="250" r="12" fill="#1fc7d4"/>
+<rect x="188" y="238" width="90" height="10" rx="5" fill="#7645d9"/><rect x="188" y="256" width="64" height="8" rx="4" fill="#e9e3ff"/>
+<rect x="146" y="292" width="148" height="56" rx="12" fill="#ffffff" stroke="#ed4b9e" stroke-width="3"/>
+<circle cx="168" cy="320" r="12" fill="#ed4b9e"/>
+<rect x="188" y="308" width="90" height="10" rx="5" fill="#ed4b9e"/><rect x="188" y="326" width="64" height="8" rx="4" fill="#e9e3ff"/>
+<path d="M330 180 C330 150 380 150 380 180 L380 206 L392 222 L318 222 L330 206 Z" fill="#ffb237" stroke="#280d5f" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="355" cy="230" r="8" fill="#280d5f"/>
+<path d="M300 160 C292 168 292 184 298 192 M410 160 C418 168 418 184 412 192" fill="none" stroke="#ffb237" stroke-width="5" stroke-linecap="round"/>
+<text x="220" y="420" font-size="30" text-anchor="middle" font-weight="900" fill="#7645d9" font-family="Noto Sans CJK JP">24h</text>
+'''
 MOTIFS['hero'] = MOTIFS['pancake'] + coin(70, 300, 50, *BNB, 'BNB', 22) + coin(372, 300, 50, *CAKE, 'CAKE', 20)
 
 def mini_pancake(x, y, s=1.0):
