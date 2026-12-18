@@ -23,3 +23,6 @@ defaults:
       path: ""
     values:
       image: /assets/img/eyecatch/home.jpg
+
+# Google アナリティクス4 の測定ID（G- から始まる。公開してよい番号）。空なら計測しない
+ga4_id:
