@@ -48,7 +48,7 @@
 
   <div class="wrap article-layout" id="article-layout">
     <article class="post-body" id="post-body">
-      {% if page.image %}<img class="eyecatch" src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}" width="1200" height="630">{% endif %}
+      {% if page.image %}<img class="eyecatch" src="{{ page.image | relative_url }}?v={{ site.time | date: '%s' }}" alt="{{ page.title | escape }}" width="1200" height="630">{% endif %}
       {% if page.learn %}<div class="learn"><div class="learn-title">この記事でわかること</div><ul>{% for l in page.learn %}<li>{{ l }}</li>{% endfor %}</ul></div>{% endif %}
       {{ content }}
 

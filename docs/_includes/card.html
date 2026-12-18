@@ -1,7 +1,7 @@
 {%- comment -%}記事カード。使い方：include card.html に p=ページ を渡す{%- endcomment -%}
 {%- assign p = include.p -%}
 <a class="card" href="{{ p.url | relative_url }}">
-  {% if p.image %}<img class="card-img" src="{{ p.image | relative_url }}" alt="" loading="lazy" width="1200" height="630">{% endif %}
+  {% if p.image %}<img class="card-img" src="{{ p.image | relative_url }}?v={{ site.time | date: '%s' }}" alt="" loading="lazy" width="1200" height="630">{% endif %}
   <div class="card-inner">
     <span class="badge cat-{{ p.category }}">{{ p.category | default: '記事' }}</span>
     <h3>{{ p.title }}</h3>
