@@ -21,6 +21,7 @@ ARTICLES = {
     '003': ('連載 第3回', '650円で<br>流動性提供（LP）を<br>やってみた', 'pool'),
     '004': ('入門ガイド', 'Pancake<br>（旧PancakeSwap）<br>とは？', 'pancake'),
     '005': ('番外編', 'GitHub Pagesで<br>0円ブログを<br>作ってみた', 'browser'),
+    '006': ('仮想通貨 入門', '量子コンピュータで<br>ビットコインは<br>盗まれる？', 'shield'),
     'home': ('毎月5,000円 × 自作ボット', 'Claudeと作る<br>PancakeSwap<br>積立BOT実験記', 'hero'),
     'note01': ('仮想通貨', '650円で<br>DeFiの「胴元」に<br>なってみた', 'pool'),
     'note02': ('仮想通貨', 'PCを閉じても<br>24時間はたらく<br>0円の見張り番', 'phone'),
